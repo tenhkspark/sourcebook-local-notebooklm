@@ -85,6 +85,27 @@ The exact local model server and hardware are not bundled. A 1M-context endpoint
 is required for the whole-context path; the numbers above were produced on a
 four-node DGX Spark TP4 setup.
 
+## Requirements and alternatives
+
+- **Same-class setup (full demo):** a 1M-context model endpoint and a
+  four-node DGX Spark TP4-class machine. The numbers in this repository were
+  measured on that setup.
+- **Cloud 1M API (easiest):** if sending the documents outside your network is
+  acceptable, point SourceBook at an OpenAI-compatible 1M-context endpoint.
+  No four-node machine is required. This gives up the local-only property.
+- **Smaller local model:** 40 documents will not fit a small context window.
+  Reduce the corpus to the documents that fit, or use the normal SourceBook RAG
+  path. The whole-context recall advantage is reduced.
+- **Non-macOS machine:** the bundled local TTS path uses macOS `say`. Replace it
+  with Piper/Kokoro or disable audio; the rest of the notebook is independent of
+  that TTS path.
+- **Different SourceBook version:** the patches target commit
+  `c5f8b5b745d98cc425b4ac84b45907ad9d40525f`; rebase or adjust them for other
+  versions.
+
+The model weights and the four-node server are not included. Code changes are
+the last resort; most substitutions are provider/configuration changes.
+
 ## What is in this repository
 
 - `patches/` — the three SourceBook patches.
