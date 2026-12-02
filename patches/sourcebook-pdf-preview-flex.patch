@@ -1,0 +1,24 @@
+diff --git a/desktop-src/styles.js b/desktop-src/styles.js
+index 6f06f5f..368018b 100644
+--- a/desktop-src/styles.js
++++ b/desktop-src/styles.js
+@@ -2378,6 +2378,7 @@ export const CSS = `
+   overflow: hidden;
+   display: flex;
+   flex-direction: column;
++  flex-shrink: 0;
+ }
+ .sb-pdf-preview-head {
+   padding: 7px 10px;
+diff --git a/desktop/plugin.js b/desktop/plugin.js
+index b548098..ce45954 100644
+--- a/desktop/plugin.js
++++ b/desktop/plugin.js
+@@ -2978,6 +2978,7 @@ var CSS = `
+   overflow: hidden;
+   display: flex;
+   flex-direction: column;
++  flex-shrink: 0;
+ }
+ .sb-pdf-preview-head {
+   padding: 7px 10px;

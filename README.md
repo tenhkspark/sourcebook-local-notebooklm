@@ -1,0 +1,122 @@
+# Local NotebookLM on SourceBook
+
+An independent, local **1M-context research notebook** demo built on
+[SourceBook](https://github.com/abundantbeing/sourcebook).
+
+It reads 40 public research PDFs as one whole-context corpus, answers targeted
+questions with citations, opens the cited PDF page, and generates a local audio
+overview, a mind map, and summaries at three lengths. The UI is SourceBook's
+existing desktop UI; this project adds the missing whole-context and local-media
+paths.
+
+Created by **tenhkspark**. This is a derivative work, not an official SourceBook
+release and not endorsed by the upstream authors.
+
+## What is demonstrated
+
+- **40 public PDFs / 916 chunks / 3,349,655 characters** ingested.
+- One whole-context request uses **975,942–975,954 input tokens**.
+- Targeted questions are answered with citations; unsupported claims are
+  checked, and an unsupported question returns `NOT FOUND`.
+- Clicking a citation shows **PDF Page Preview 7/27** with the cited passage
+  highlighted.
+- A **118.2-second local audio overview** is generated with macOS `say` and
+  ffmpeg. No external TTS service is used.
+- A **152-node mind map** and **three summary lengths** are included as
+  artifacts.
+- A **60.0-second, 1210×950 UI recording** shows the question, citation, and PDF
+  page preview.
+
+Measured query times for the four test questions were **4.5–8.6 seconds**
+(whole-context prefill included). These are demo measurements, not a general
+benchmark.
+
+## What was changed in SourceBook
+
+Three patches are in `patches/`:
+
+1. `sourcebook-1m-whole-context.patch`
+   - Adds a `whole_context` result and retrieval metadata to `ask()`.
+   - Records provider usage and adds a 600-second structured-output timeout.
+   - Adds a fully local macOS `say` + ffmpeg TTS provider.
+2. `sourcebook-pdf-preview-flag.patch`
+   - Exposes PDF preview when a PDF source exists, instead of hiding it because
+     of a worker-local `fitz` import probe.
+3. `sourcebook-pdf-preview-flex.patch`
+   - Adds `flex-shrink: 0` so the PDF preview card does not collapse to 1.6px.
+
+The patches apply to SourceBook commit
+`c5f8b5b745d98cc425b4ac84b45907ad9d40525f`.
+
+## Reproduce
+
+You need a model endpoint with a context window large enough for the corpus and
+a local SourceBook installation.
+
+1. Clone SourceBook at the pinned commit:
+
+   ```bash
+   git clone https://github.com/abundantbeing/sourcebook.git
+   cd sourcebook
+   git checkout c5f8b5b745d98cc425b4ac84b45907ad9d40525f
+   ```
+
+2. Apply the three patches:
+
+   ```bash
+   git apply /path/to/patches/sourcebook-1m-whole-context.patch
+   git apply /path/to/patches/sourcebook-pdf-preview-flag.patch
+   git apply /path/to/patches/sourcebook-pdf-preview-flex.patch
+   ```
+
+3. Install SourceBook and enable its desktop plugin. Set
+   `context_budget_chars` high enough for the corpus (this demo used
+   `3,800,000`) and set `tts_provider` to `local_say`.
+
+4. Put the 40 public PDFs in a local `bench/pdfs/` directory. The PDFs are **not**
+   included in this repository; `bench/sources.tsv` lists the source URLs and
+   titles. Ingest the directory with SourceBook's `ingest_local_path()` API.
+
+5. Ask the questions in `bench/questions_results.json`. The demo used the local
+   board at `127.0.0.1:4000` with `DeepSeek V4.1 Flash 1017`; no cloud LLM is
+   required by the design.
+
+The exact local model server and hardware are not bundled. A 1M-context endpoint
+is required for the whole-context path; the numbers above were produced on a
+four-node DGX Spark TP4 setup.
+
+## What is in this repository
+
+- `patches/` — the three SourceBook patches.
+- `bench/sources.tsv` — the 40 public-paper source list.
+- `bench/questions_results.json` and `bench/q_*.json` — measured answers,
+  citations, token usage, and timings.
+- `demo/` — the 60-second recording, citation screenshot, local audio, mind map,
+  and three summary lengths.
+- `LICENSE` — MIT for this repository's original material.
+- `LICENSES.md` / `third_party/sourcebook/LICENSE` — upstream and source terms.
+- `ACKNOWLEDGMENTS.md` — attribution.
+
+## Limits
+
+- This is a demo and verification kit, not a production notebook product.
+- The corpus is 40 documents and about 3.35 million characters. 100+ documents
+  and inputs beyond 1M tokens were not tested.
+- Long context increases prefill time and can reduce decode speed.
+- One LongBench table cell was misread in an earlier experiment; that run is not
+  used as evidence here.
+- Summary output sizes are not guaranteed to be monotonic
+  (`standard` was larger than `long` in this run).
+- Scanned PDFs, tables, figures, and OCR quality are not guaranteed.
+- The PDF files are not redistributed; users must obtain them under their own
+  terms.
+
+## Privacy and attribution
+
+Only public research documents were used. No private documents, contracts,
+emails, or chat logs are included. The recording uses a cropped UI region and
+shows only the public SourceBook workspace.
+
+SourceBook is MIT-licensed, copyright (c) 2026 abundantbeing. The full upstream
+license is in `third_party/sourcebook/LICENSE`. This repository is an independent
+derivative and is not affiliated with or endorsed by the SourceBook authors.

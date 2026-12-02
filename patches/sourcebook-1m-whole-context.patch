@@ -1,0 +1,205 @@
+diff --git a/__init__.py b/__init__.py
+index a4ef9b4..8aa4ac5 100644
+--- a/__init__.py
++++ b/__init__.py
+@@ -360,8 +360,10 @@ def ask(
+     budget = int(runtime.get_config("context_budget_chars", 60000) or 60000)
+     all_nb_chunks = store.all_chunks(nb, eff_source_ids)
+     total_chars = sum(len(c["text"]) for c in all_nb_chunks)
++    whole_context = False
+ 
+     if total_chars <= budget:
++        whole_context = True
+         packed, allowed = ground.pack(all_nb_chunks, titles, budget_chars=budget)
+         used_ids = eff_source_ids
+         chunks = all_nb_chunks
+@@ -488,11 +490,13 @@ def ask(
+     grounding_info["claims_partial"] = sum(1 for c in claims if c["verdict"] == "partial")
+     grounding_info["claims_unsupported"] = sum(1 for c in claims if c["verdict"] == "unsupported")
+     retrieval_meta = {
+-        "mode": eff_mode,
++        "mode": "whole_context" if whole_context else eff_mode,
+         "sources_scanned": len(eff_source_ids),
+         "sources_matched": len(matched_source_ids),
+         "chunks_used": len(allowed),
+         "exact_hits": exact_hit_total,
++        "chars": total_chars,
++        "estimated_tokens": int(total_chars / 3.2),
+     }
+     store.record_chunk_hits(nb, cites, surface="chat")
+ 
+diff --git a/core/audio.py b/core/audio.py
+index 03b7730..27004a6 100644
+--- a/core/audio.py
++++ b/core/audio.py
+@@ -5,6 +5,9 @@ from __future__ import annotations
+ import asyncio
+ import logging
+ import os
++import shutil
++import subprocess
++import sys
+ import tempfile
+ from pathlib import Path
+ from typing import Any, Optional
+@@ -13,6 +16,14 @@ from . import runtime
+ 
+ logger = logging.getLogger("sourcebook.audio")
+ 
++SAY_VOICES: dict[str, tuple[str, str]] = {
++    "english": ("Samantha", "Alex"),
++    "japanese": ("Kyoko", "Otoya"),
++    "spanish": ("Monica", "Jorge"),
++    "french": ("Amelie", "Thomas"),
++    "german": ("Anna", "Markus"),
++}
++
+ VOICE_PAIRS: dict[str, tuple[str, str]] = {
+     "english": ("en-US-AndrewMultilingualNeural", "en-US-AvaMultilingualNeural"),
+     "spanish": ("es-ES-AlvaroNeural", "es-ES-ElviraNeural"),
+@@ -65,6 +76,76 @@ def _synth_via_hermes_tts(
+     return bytes(out) if len(out) > 512 else None
+ 
+ 
++def _ffmpeg_bin() -> Optional[str]:
++    configured = str(runtime.get_config("ffmpeg_path", "") or os.environ.get("FFMPEG", "")).strip()
++    if configured and Path(configured).is_file():
++        return configured
++    found = shutil.which("ffmpeg")
++    if found:
++        return found
++    fallback = Path.home() / ".hermes" / "tools" / "ffmpeg-9.0.1-darwin-arm64" / "ffmpeg"
++    return str(fallback) if fallback.is_file() else None
++
++
++def _synth_via_local_say(
++    turns: list[dict[str, Any]],
++    *,
++    language: str = "English",
++    progress: Any = None,
++) -> Optional[bytes]:
++    """Fully local macOS `say` TTS: one AIFF per turn, concatenated to MP3 with ffmpeg."""
++    if sys.platform != "darwin":
++        return None
++    say = shutil.which("say")
++    ffmpeg = _ffmpeg_bin()
++    if not say or not ffmpeg:
++        return None
++    lang_key = (language or "english").strip().lower()
++    voice_a, voice_b = SAY_VOICES.get(lang_key, SAY_VOICES["english"])
++    spoken = [t for t in turns if str(t.get("text") or "").strip()]
++    total = len(spoken)
++    if not total:
++        return None
++    with tempfile.TemporaryDirectory(prefix="sb_say_") as tmpdir:
++        files: list[Path] = []
++        for idx, turn in enumerate(spoken):
++            text = str(turn.get("text") or "").strip()
++            speaker = str(turn.get("speaker") or "").strip().lower()
++            use_b = speaker in ("maya", "host b", "host_b", "b", "co-host") or (
++                speaker not in ("alex", "host a", "host_a", "a") and idx % 2 == 1
++            )
++            voice = voice_b if use_b else voice_a
++            out_file = Path(tmpdir) / f"turn_{idx:03d}.aiff"
++            if progress and (idx == 0 or idx % 4 == 0 or idx == total - 1):
++                pct = 80 + min(18, int((idx + 1) / max(1, total) * 18))
++                progress(f"Synthesizing local speech ({idx + 1}/{total})...", pct)
++            cmd = [say, "-v", voice, "-o", str(out_file)]
++            done = subprocess.run(cmd, input=text.encode("utf-8"), capture_output=True, timeout=180)
++            if done.returncode != 0 or not out_file.is_file() or out_file.stat().st_size < 256:
++                # Retry with the system default voice if the named voice is unavailable.
++                done = subprocess.run([say, "-o", str(out_file)], input=text.encode("utf-8"), capture_output=True, timeout=180)
++            if done.returncode != 0 or not out_file.is_file() or out_file.stat().st_size < 256:
++                logger.debug("local say turn %d failed: %s", idx, done.stderr[-500:])
++                return None
++            files.append(out_file)
++        if not files:
++            return None
++        concat = Path(tmpdir) / "concat.txt"
++        concat.write_text("".join(f"file '{p.as_posix()}'\n" for p in files), encoding="utf-8")
++        out_mp3 = Path(tmpdir) / "audio.mp3"
++        done = subprocess.run(
++            [ffmpeg, "-y", "-hide_banner", "-loglevel", "error", "-f", "concat", "-safe", "0",
++             "-i", str(concat), "-c:a", "libmp3lame", "-b:a", "128k", str(out_mp3)],
++            capture_output=True,
++            timeout=300,
++        )
++        if done.returncode != 0 or not out_mp3.is_file() or out_mp3.stat().st_size < 512:
++            logger.debug("local say ffmpeg concat failed: %s", done.stderr[-500:])
++            return None
++        logger.info("Audio Overview synthesized with local macOS say (%d turns)", total)
++        return out_mp3.read_bytes()
++
++
+ async def _synth_edge_turn(edge_tts_mod: Any, text: str, voice: str) -> bytes:
+     comm = edge_tts_mod.Communicate(text=text, voice=voice)
+     buf = bytearray()
+@@ -125,6 +206,16 @@ def synthesize_dialogue_with_engine(
+     if not turns:
+         return None, "browser"
+ 
++    provider = str(runtime.get_config("tts_provider", "auto") or "auto").strip().lower()
++    if provider in ("local_say", "say", "local"):
++        local_mp3 = _synth_via_local_say(
++            turns,
++            language=language,
++            progress=progress,
++        )
++        if local_mp3:
++            return local_mp3, "local_say"
++
+     hermes_mp3 = _synth_via_hermes_tts(turns, ctx=ctx, progress=progress)
+     if hermes_mp3:
+         return hermes_mp3, "hermes_tts"
+diff --git a/core/runtime.py b/core/runtime.py
+index 028d9a9..967ea00 100644
+--- a/core/runtime.py
++++ b/core/runtime.py
+@@ -350,10 +350,22 @@ def complete_chat(
+     for idx, kw in enumerate(attempts):
+         try:
+             res = _call(kw)
+-            meta = {
++            meta: dict[str, Any] = {
+                 "provider": str(getattr(res, "provider", "") or route_kw.get("provider") or ""),
+                 "model": str(getattr(res, "model", "") or route_kw.get("model") or ""),
+             }
++            usage = getattr(res, "usage", None)
++            if usage is not None:
++                if isinstance(usage, dict):
++                    meta["usage"] = usage
++                else:
++                    meta["usage"] = {
++                        "input_tokens": getattr(usage, "input_tokens", None),
++                        "output_tokens": getattr(usage, "output_tokens", None),
++                        "total_tokens": getattr(usage, "total_tokens", None),
++                        "cache_read_tokens": getattr(usage, "cache_read_tokens", None),
++                        "cache_write_tokens": getattr(usage, "cache_write_tokens", None),
++                    }
+             return str(getattr(res, "text", "") or ""), meta
+         except Exception as exc:
+             last_exc = exc
+@@ -401,6 +413,7 @@ def complete_json(
+     route_kw = _build_override_kwargs(task=task, provider=provider, model=model)
+     explicit_override = bool(route_kw.get("provider") or route_kw.get("model"))
+     schema_compact = json.dumps(json_schema, ensure_ascii=False)
++    structured_timeout = float(get_config("studio_timeout", 600) or 600)
+ 
+     def _meta_from(res: Any) -> dict[str, str]:
+         return {
+@@ -418,6 +431,7 @@ def complete_json(
+                     "json_schema": json_schema,
+                     "schema_name": schema_name,
+                     "purpose": purpose,
++                    "timeout": structured_timeout,
+                     **use_route,
+                 }
+                 if temp is not None:
+@@ -454,6 +468,7 @@ def complete_json(
+             json_mode=True,
+             schema_name=schema_name,
+             purpose=purpose,
++            timeout=structured_timeout,
+             **no_task_kw,
+         )
+         if isinstance(res.parsed, dict):

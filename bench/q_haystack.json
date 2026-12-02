@@ -1,0 +1,58 @@
+{
+  "id": "q_haystack",
+  "question": "In the paper 'Summary of a Haystack', what do long-context LLMs without a retriever score on SummHay? Answer in one sentence, quote the exact sentence, cite the source, and do not add headings.",
+  "expected": "below 20%",
+  "elapsed_s": 4.735,
+  "answer": "In “Summary of a Haystack,” the paper states: “Without a retriever, long-context LLMs like GPT-4o and Claude 3 Opus score below 20% on SummHay.” [[c:s_9fdac22920:0]]",
+  "citations": [
+    "s_9fdac22920:0"
+  ],
+  "retrieval": {
+    "mode": "whole_context",
+    "sources_scanned": 40,
+    "sources_matched": 40,
+    "chunks_used": 916,
+    "exact_hits": 0,
+    "chars": 3349655,
+    "estimated_tokens": 1046767
+  },
+  "grounding": {
+    "score": 1.0,
+    "dropped": [],
+    "refusal": false,
+    "provider": "board",
+    "model": "DeepSeek V4.1 Flash 1017",
+    "usage": {
+      "input_tokens": 975952,
+      "output_tokens": 300,
+      "total_tokens": 976252,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0
+    },
+    "claims_supported": 1,
+    "claims_partial": 0,
+    "claims_unsupported": 0
+  },
+  "claims_unsupported": 0,
+  "claims": [
+    {
+      "text": "In “Summary of a Haystack,” the paper states: “Without a retriever, long-context LLMs like GPT-4o and Claude 3 Opus score below 20% on SummHay.”",
+      "verdict": "supported",
+      "overlap": 1.0,
+      "numeric_mismatch": false,
+      "citations": [
+        "s_9fdac22920:0"
+      ],
+      "chunk_id": "s_9fdac22920:0",
+      "source_title": "35_45_Summary_of_a_Haystack_A_Challenge_to_Long_Context_LLMs_and_R.pdf",
+      "quote": "Without a retriever, long-context LLMs like GPT-4o and Claude 3 Opus score below 20% on SummHay."
+    }
+  ],
+  "usage": {
+    "input_tokens": 975952,
+    "output_tokens": 300,
+    "total_tokens": 976252,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+  }
+}

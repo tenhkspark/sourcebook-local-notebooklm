@@ -1,0 +1,41 @@
+[
+  {
+    "length": "short",
+    "chars": 2136,
+    "citations": 9,
+    "usage": {
+      "input_tokens": 975946,
+      "output_tokens": 3758,
+      "total_tokens": 979704,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0
+    },
+    "path": "demo/summary_short.md"
+  },
+  {
+    "length": "standard",
+    "chars": 10462,
+    "citations": 25,
+    "usage": {
+      "input_tokens": 975939,
+      "output_tokens": 15170,
+      "total_tokens": 991109,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0
+    },
+    "path": "demo/summary_standard.md"
+  },
+  {
+    "length": "long",
+    "chars": 7523,
+    "citations": 16,
+    "usage": {
+      "input_tokens": 975941,
+      "output_tokens": 13431,
+      "total_tokens": 989372,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0
+    },
+    "path": "demo/summary_long.md"
+  }
+]

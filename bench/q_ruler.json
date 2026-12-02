@@ -1,0 +1,58 @@
+{
+  "id": "q_ruler",
+  "question": "In RULER, what accuracy does Gemini-1.5-Pro report at 128K, and what is its average across lengths? Answer in one sentence with the exact numbers, cite the source, and do not add headings or column names.",
+  "expected": "94.4 at 128K; average 95.8",
+  "elapsed_s": 4.974,
+  "answer": "Gemini-1.5-Pro reports 94.4 at 128K and an average of 95.8 across lengths [[c:s_75eba8307e:6]].",
+  "citations": [
+    "s_75eba8307e:6"
+  ],
+  "retrieval": {
+    "mode": "whole_context",
+    "sources_scanned": 40,
+    "sources_matched": 40,
+    "chunks_used": 916,
+    "exact_hits": 0,
+    "chars": 3349655,
+    "estimated_tokens": 1046767
+  },
+  "grounding": {
+    "score": 1.0,
+    "dropped": [],
+    "refusal": false,
+    "provider": "board",
+    "model": "DeepSeek V4.1 Flash 1017",
+    "usage": {
+      "input_tokens": 975954,
+      "output_tokens": 163,
+      "total_tokens": 976117,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0
+    },
+    "claims_supported": 1,
+    "claims_partial": 0,
+    "claims_unsupported": 0
+  },
+  "claims_unsupported": 0,
+  "claims": [
+    {
+      "text": "Gemini-1.5-Pro reports 94.4 at 128K and an average of 95.8 across lengths .",
+      "verdict": "supported",
+      "overlap": 0.96,
+      "numeric_mismatch": false,
+      "citations": [
+        "s_75eba8307e:6"
+      ],
+      "chunk_id": "s_75eba8307e:6",
+      "source_title": "04_05_RULER_What_s_the_Real_Context_Size_of_Your_Long_Context_Lang.pdf",
+      "quote": "(dec) Llama2 (7B) 4K - 85.6 Gemini-1.5-Pro 1M >128K 96.7 95.8 96.0 95.9 95.9 94.4 95.8 95.5(1st) 96.1(1st) GPT-4 128K 64K 96.6 96.3 95.2 93.2 87.0 81.2 91.6 89.0(2nd) 94.1(2nd) Llama3.1 (70B) 128K 64K 96.5 95.8 95.4 94.8 88.4 66.6 89.6 85.5(4th) 93.7(3rd) Qwen"
+    }
+  ],
+  "usage": {
+    "input_tokens": 975954,
+    "output_tokens": 163,
+    "total_tokens": 976117,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+  }
+}

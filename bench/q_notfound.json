@@ -1,0 +1,43 @@
+{
+  "id": "q_notfound",
+  "question": "Which paper in this corpus reports 99.9% accuracy on a 1M-token needle-in-a-haystack test? If no paper does, answer exactly NOT FOUND.",
+  "expected": "NOT FOUND",
+  "elapsed_s": 8.646,
+  "answer": "NOT FOUND",
+  "citations": [],
+  "retrieval": {
+    "mode": "whole_context",
+    "sources_scanned": 40,
+    "sources_matched": 40,
+    "chunks_used": 916,
+    "exact_hits": 0,
+    "chars": 3349655,
+    "estimated_tokens": 1046767
+  },
+  "grounding": {
+    "score": 1.0,
+    "dropped": [],
+    "refusal": false,
+    "provider": "board",
+    "model": "DeepSeek V4.1 Flash 1017",
+    "usage": {
+      "input_tokens": 975942,
+      "output_tokens": 619,
+      "total_tokens": 976561,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0
+    },
+    "claims_supported": 0,
+    "claims_partial": 0,
+    "claims_unsupported": 0
+  },
+  "claims_unsupported": 0,
+  "claims": [],
+  "usage": {
+    "input_tokens": 975942,
+    "output_tokens": 619,
+    "total_tokens": 976561,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+  }
+}

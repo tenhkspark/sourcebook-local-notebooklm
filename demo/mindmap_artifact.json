@@ -1,0 +1,2161 @@
+{
+  "id": "a_605fc55aea",
+  "kind": "mindmap",
+  "title": "Concept Map: long-context vs RAG trade-offs and evidence",
+  "params": {
+    "depth": 3,
+    "focus": "long-context vs RAG trade-offs and evidence"
+  },
+  "source_ids": [
+    "s_f3f9c16239",
+    "s_02f0193b0a",
+    "s_e7f9b8f709",
+    "s_75eba8307e",
+    "s_f1da14b701",
+    "s_e9536cb517",
+    "s_5817cf1bfa",
+    "s_43c54e61f7",
+    "s_eabe5ef03b",
+    "s_a7f39eba4f",
+    "s_bad9daedc2",
+    "s_3dccd61c4c",
+    "s_bed697ca87",
+    "s_e5e8598279",
+    "s_fe94e2a7b5",
+    "s_5dbabe0b88",
+    "s_759f22e0ff",
+    "s_ad0959ea72",
+    "s_16539d300f",
+    "s_b135f06add",
+    "s_bf2d78a1d0",
+    "s_e7a5f946db",
+    "s_807cb02d74",
+    "s_1353e78a09",
+    "s_14d2539e97",
+    "s_65cd061dd5",
+    "s_3250d25c4c",
+    "s_758cd588b4",
+    "s_42a0cc5239",
+    "s_171344aef3",
+    "s_86d3b79ca1",
+    "s_57942e5a7f",
+    "s_b8906281de",
+    "s_7b79778295",
+    "s_9fdac22920",
+    "s_82b3f9beca",
+    "s_895fa35a13",
+    "s_8fa02910d4",
+    "s_61c1e09c69",
+    "s_a6a7367f7d"
+  ],
+  "source_hashes": {
+    "s_f3f9c16239": "e8371d006214f58770fd96462978058521d87348c0dbbae7a4e2b9895ddeb24b",
+    "s_02f0193b0a": "ba56fe9050a929e459dae26d864c2bf8caa1cee9f7369364bebb86ff7b777590",
+    "s_e7f9b8f709": "058877de851041aa9f119746bb95ba6c8b4885cf45995c624410d5fc51fadd00",
+    "s_75eba8307e": "9d991a8ceb108d0373c1c679fbe01894e6434a7cd8a7c5f0ae272d52a6adb908",
+    "s_f1da14b701": "5becc135b3de482b8eea11186623f812725cb5a785ceda68d85c43aeb45d6265",
+    "s_e9536cb517": "d19089a6906601cf85b59874cda87f44be01cd657efec2379892b6f92cb36383",
+    "s_5817cf1bfa": "1f6a353d96fdc12a37ec311f884222136ba4d58dc6490f72044a30c804ec2b63",
+    "s_43c54e61f7": "1e5990fa03c50222d71750e67c5e6c239a213c8696d7faab88c74ea7dd7c11e5",
+    "s_eabe5ef03b": "7c8ea474055c61ae1cd5ae5da51e31be54d7d865d49ae0af68a55d014a804586",
+    "s_a7f39eba4f": "c304a631f6997e6fd99882e4ec7bb79e714f9803b5c426714ce2e30dad785bf3",
+    "s_bad9daedc2": "db763b93ea78fefbbb1fe985c5a2db97fd91d86aeed4c16d00dbb658c0f2401c",
+    "s_3dccd61c4c": "7805ea50b0bc389a87be62620602d12e263a12aa6393a3bcd3ed93b31ab12f6c",
+    "s_bed697ca87": "01d962a6346037f876ce85857c7b6c2f3df1acae905020ee66a4abc8dbdd1479",
+    "s_e5e8598279": "83d9d97c3da464316950b886c647bbf4604522d836d78b4ac94cc98d47b3c4f1",
+    "s_fe94e2a7b5": "b10dba0f3d4a0ada28729cd1160c4ce7e19b67fb672dd59de9238ea38bf55256",
+    "s_5dbabe0b88": "cd0d06337595e9f0287564c3c0d7d6ba135d5e7312822d24bf4601e7be5e75a9",
+    "s_759f22e0ff": "a6939dc4b42827b841ff0af74abc42ec414314189457187c5f4446afb4a19180",
+    "s_ad0959ea72": "310af3f86fc363171922299d35ecaed2ca5779475dfc80e3dffad20d1ac12ad8",
+    "s_16539d300f": "c60da05dfcc95df5ad39d1de8e1e15f2cc6ddaaac5de9ce6901b400d4a90548a",
+    "s_b135f06add": "eef72dd4c1f8fd83ed6b97bd424eaacd05dfab81a035fec4fb7befde1ba63f66",
+    "s_bf2d78a1d0": "2a5a2f5788062fb26ede2023c77c586aa9fb5d60dd3ff110dd37d24255dda56d",
+    "s_e7a5f946db": "a884b7bccf9146f6bcb6cba093a9665623060851d4983085586edf573ae66fe1",
+    "s_807cb02d74": "3ef7d59186faeb09e53e6b583a64f3ed1bff143499ce547377ac5367beafb193",
+    "s_1353e78a09": "7edf6b73abcdfb92a483b532162ed5731047c2b4d55df208e155be406850204d",
+    "s_14d2539e97": "e6ec161c313fcf44bfd964d3dbc664a44f2e9d632314ab1439aaa1a192b22169",
+    "s_65cd061dd5": "509d5615eccda63ecf5539be33d7382cf10a72785eb96d7e41aa6d26bbb4e65d",
+    "s_3250d25c4c": "17a734d065017803b3e3b35d9df83ce582d1e68137dc49744e7b89447f410f12",
+    "s_758cd588b4": "254f20b855011562b4d3cab0900f806ff3e2f6eac74dddd2093ff03eb44732ab",
+    "s_42a0cc5239": "a1c9c733f3111ade9b44d0cd448046ea5d20ef994dcab0b76670605cf9bf62dd",
+    "s_171344aef3": "862c3ca90fe9f07a6263d1b0c346efa4e92188fed2266644463bd86c844736e3",
+    "s_86d3b79ca1": "8f7bcd9c287d9c557dcce38f9ff228cd1d2c376ea897e361c35a95c9ae555dd9",
+    "s_57942e5a7f": "3a8f8cf20568574b91d0088c5ffe1aaae526bb41403a24eb52207ca483eaba59",
+    "s_b8906281de": "c10023607dd629895a75b4ba643ee9d5e70c15f6e7efbfedaebc2ccb1ad0155f",
+    "s_7b79778295": "e07a7db09a1b0ddc64499f492ed2c06159054702ce6c9032dc2f5fde619aedeb",
+    "s_9fdac22920": "2d2a9638dfe35b03e2f1bf1bdfe56a336dbd4295dc3789d491a6aee90a3fccca",
+    "s_82b3f9beca": "c9d95d3477311b8e3cf03495fc6e9985a7f4152065979b3592a4312df1ed8e00",
+    "s_895fa35a13": "7e80cac4b9eb27c88957b2564ef11af2662ca3e69c20fc015160d822f697746d",
+    "s_8fa02910d4": "8a43ea906a311e7cf6cabf91131d18cd4bd6aa34fe0e6b0883a6e9086abea26e",
+    "s_61c1e09c69": "1982bb3ccdeb9f4b19511fae57a9bb77c720bc54edc14fa6b1d8252cffdd091e",
+    "s_a6a7367f7d": "7ac32fd0ef7c9d377ebe9986008d5e33b8a2592dd4d353ce3cf0d08312c4f24b"
+  },
+  "spec": {
+    "title": "Concept Map: long-context vs RAG trade-offs and evidence",
+    "root": {
+      "id": "root",
+      "label": "long-context vs RAG trade-offs and evidence",
+      "summary": "Proceedings of the 18th Conference of the European Chapter of the Association for Computational Linguistics System Demonstrations, pages 150–158",
+      "key_points": [
+        "Proceedings of the 18th Conference of the European Chapter of the Association for Computational Linguistics",
+        "System Demonstrations, pages 150–158",
+        "March 17-22, 2024 c⃝2024 Association for Computational Linguistics",
+        "RAGAS: Automated Evaluation of Retrieval Augmented Generation"
+      ],
+      "cites": [
+        "s_02f0193b0a:0"
+      ],
+      "children": [
+        {
+          "id": "n_0",
+          "label": "02_03_RAGAs_Automated_Evaluation_of_Retrieva...",
+          "summary": "Proceedings of the 18th Conference of the European Chapter of the Association for Computational Linguistics System Demonstrations, pages 150–158",
+          "key_points": [
+            "Proceedings of the 18th Conference of the European Chapter of the Association for Computational Linguistics",
+            "System Demonstrations, pages 150–158",
+            "March 17-22, 2024 c⃝2024 Association for Computational Linguistics",
+            "RAGAS: Automated Evaluation of Retrieval Augmented Generation"
+          ],
+          "cites": [
+            "s_02f0193b0a:0"
+          ],
+          "children": [
+            {
+              "id": "n_0_0",
+              "label": "02_03_RAGAs_Automated_Evaluation_of_Retrieval_...",
+              "summary": "Proceedings of the 18th Conference of the European Chapter of the Association for Computational Linguistics System Demonstrations, pages 150–158",
+              "key_points": [
+                "Proceedings of the 18th Conference of the European Chapter of the Association for Computational Linguistics",
+                "System Demonstrations, pages 150–158",
+                "March 17-22, 2024 c⃝2024 Association for Computational Linguistics"
+              ],
+              "cites": [
+                "s_02f0193b0a:0"
+              ],
+              "children": [
+                {
+                  "id": "n_0_0_0",
+                  "label": "System Demonstrations, pages 150–158",
+                  "summary": "System Demonstrations, pages 150–158",
+                  "key_points": [
+                    "System Demonstrations, pages 150–158"
+                  ],
+                  "cites": [
+                    "s_02f0193b0a:0"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_0_0_1",
+                  "label": "March 17-22, 2024 c⃝2024 Association for",
+                  "summary": "March 17-22, 2024 c⃝2024 Association for Computational Linguistics",
+                  "key_points": [
+                    "March 17-22, 2024 c⃝2024 Association for Computational Linguistics"
+                  ],
+                  "cites": [
+                    "s_02f0193b0a:0"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_0_0_2",
+                  "label": "RAGAS: Automated Evaluation of Retrieval...",
+                  "summary": "RAGAS: Automated Evaluation of Retrieval Augmented Generation",
+                  "key_points": [
+                    "RAGAS: Automated Evaluation of Retrieval Augmented Generation"
+                  ],
+                  "cites": [
+                    "s_02f0193b0a:0"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_0_0_3",
+                  "label": "Shahul Es†, Jithin James†, Luis...",
+                  "summary": "Shahul Es†, Jithin James†, Luis Espinosa-Anke∗♢, Steven Schockaert∗",
+                  "key_points": [
+                    "Shahul Es†, Jithin James†, Luis Espinosa-Anke∗♢, Steven Schockaert∗"
+                  ],
+                  "cites": [
+                    "s_02f0193b0a:0"
+                  ],
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "n_0_1",
+              "label": "import required modules",
+              "summary": "from ragas.metrics import ( from ragas import evaluate",
+              "key_points": [
+                "from ragas.metrics import (",
+                "from ragas import evaluate",
+                "from datasets import load_dataset"
+              ],
+              "cites": [
+                "s_02f0193b0a:7"
+              ],
+              "children": [
+                {
+                  "id": "n_0_1_0",
+                  "label": "from ragas import evaluate",
+                  "summary": "from ragas import evaluate",
+                  "key_points": [
+                    "from ragas import evaluate"
+                  ],
+                  "cites": [
+                    "s_02f0193b0a:7"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_0_1_1",
+                  "label": "from datasets import load_dataset",
+                  "summary": "from datasets import load_dataset",
+                  "key_points": [
+                    "from datasets import load_dataset"
+                  ],
+                  "cites": [
+                    "s_02f0193b0a:7"
+                  ],
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "n_0_2",
+              "label": "loading the eval dataset",
+              "summary": "amnesty_qa = load_dataset( 'explodinggradients/amnesty_qa ',",
+              "key_points": [
+                "amnesty_qa = load_dataset(",
+                "'explodinggradients/amnesty_qa ',",
+                "amnesty_qa = load_dataset("
+              ],
+              "cites": [
+                "s_02f0193b0a:7",
+                "s_02f0193b0a:8"
+              ],
+              "children": [
+                {
+                  "id": "n_0_2_0",
+                  "label": "'explodinggradients/amnesty_qa '",
+                  "summary": "'explodinggradients/amnesty_qa ',",
+                  "key_points": [
+                    "'explodinggradients/amnesty_qa ',"
+                  ],
+                  "cites": [
+                    "s_02f0193b0a:7"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_0_2_1",
+                  "label": "amnesty_qa = load_dataset(",
+                  "summary": "amnesty_qa = load_dataset(",
+                  "key_points": [
+                    "amnesty_qa = load_dataset("
+                  ],
+                  "cites": [
+                    "s_02f0193b0a:8"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_0_2_2",
+                  "label": "'explodinggradients/amnesty_qa '",
+                  "summary": "'explodinggradients/amnesty_qa ',",
+                  "key_points": [
+                    "'explodinggradients/amnesty_qa ',"
+                  ],
+                  "cites": [
+                    "s_02f0193b0a:8"
+                  ],
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "n_0_3",
+              "label": "evaluate",
+              "summary": "from ragas import evaluate from ragas import evaluate",
+              "key_points": [
+                "from ragas import evaluate",
+                "from ragas import evaluate"
+              ],
+              "cites": [
+                "s_02f0193b0a:7",
+                "s_02f0193b0a:8"
+              ],
+              "children": [
+                {
+                  "id": "n_0_3_0",
+                  "label": "from ragas import evaluate",
+                  "summary": "from ragas import evaluate",
+                  "key_points": [
+                    "from ragas import evaluate"
+                  ],
+                  "cites": [
+                    "s_02f0193b0a:8"
+                  ],
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "n_0_4",
+              "label": "export results to pandas dataframe",
+              "summary": "We have highlighted the need for automated reference-free evaluation of RAG systems.",
+              "key_points": [
+                "We have highlighted the need for automated",
+                "reference-free evaluation of RAG systems.",
+                "ticular, we have argued the need for an evaluation"
+              ],
+              "cites": [
+                "s_02f0193b0a:8",
+                "s_02f0193b0a:9"
+              ],
+              "children": [
+                {
+                  "id": "n_0_4_0",
+                  "label": "reference-free evaluation of RAG systems",
+                  "summary": "reference-free evaluation of RAG systems.",
+                  "key_points": [
+                    "reference-free evaluation of RAG systems."
+                  ],
+                  "cites": [
+                    "s_02f0193b0a:8"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_0_4_1",
+                  "label": "ticular, we have argued the need",
+                  "summary": "ticular, we have argued the need for an evaluation",
+                  "key_points": [
+                    "ticular, we have argued the need for an evaluation"
+                  ],
+                  "cites": [
+                    "s_02f0193b0a:8"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_0_4_2",
+                  "label": "language model pre-training",
+                  "summary": "language model pre-training.",
+                  "key_points": [
+                    "language model pre-training."
+                  ],
+                  "cites": [
+                    "s_02f0193b0a:9"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_0_4_3",
+                  "label": "ence on machine learning, pages 3929–3938",
+                  "summary": "ence on machine learning, pages 3929–3938.",
+                  "key_points": [
+                    "ence on machine learning, pages 3929–3938."
+                  ],
+                  "cites": [
+                    "s_02f0193b0a:9"
+                  ],
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n_1",
+          "label": "24_32_GRAG_Graph_Retrieval_Augmented_Generat...",
+          "summary": "Findings of the Association for Computational Linguistics: NAACL 2025, pages 4145–4157",
+          "key_points": [
+            "Findings of the Association for Computational Linguistics:",
+            "NAACL 2025, pages 4145–4157",
+            "April 29 - May 4, 2025 ©2025 Association for Computational Linguistics",
+            "GRAG: Graph Retrieval-Augmented Generation"
+          ],
+          "cites": [
+            "s_1353e78a09:0"
+          ],
+          "children": [
+            {
+              "id": "n_1_0",
+              "label": "24_32_GRAG_Graph_Retrieval_Augmented_Generatio...",
+              "summary": "Findings of the Association for Computational Linguistics: NAACL 2025, pages 4145–4157",
+              "key_points": [
+                "Findings of the Association for Computational Linguistics:",
+                "NAACL 2025, pages 4145–4157",
+                "April 29 - May 4, 2025 ©2025 Association for Computational Linguistics"
+              ],
+              "cites": [
+                "s_1353e78a09:0"
+              ],
+              "children": [
+                {
+                  "id": "n_1_0_0",
+                  "label": "NAACL 2025, pages 4145–4157",
+                  "summary": "NAACL 2025, pages 4145–4157",
+                  "key_points": [
+                    "NAACL 2025, pages 4145–4157"
+                  ],
+                  "cites": [
+                    "s_1353e78a09:0"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_1_0_1",
+                  "label": "April 29 - May 4, 2025",
+                  "summary": "April 29 - May 4, 2025 ©2025 Association for Computational Linguistics",
+                  "key_points": [
+                    "April 29 - May 4, 2025 ©2025 Association for Computational Linguistics"
+                  ],
+                  "cites": [
+                    "s_1353e78a09:0"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_1_0_2",
+                  "label": "GRAG: Graph Retrieval-Augmented Generation",
+                  "summary": "GRAG: Graph Retrieval-Augmented Generation",
+                  "key_points": [
+                    "GRAG: Graph Retrieval-Augmented Generation"
+                  ],
+                  "cites": [
+                    "s_1353e78a09:0"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_1_0_3",
+                  "label": "Yuntong Hu, Zhihan Lei, Zheng Zhang",
+                  "summary": "Yuntong Hu, Zhihan Lei, Zheng Zhang, Bo Pan, Chen Ling, Liang Zhao",
+                  "key_points": [
+                    "Yuntong Hu, Zhihan Lei, Zheng Zhang, Bo Pan, Chen Ling, Liang Zhao"
+                  ],
+                  "cites": [
+                    "s_1353e78a09:0"
+                  ],
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "n_1_1",
+              "label": "Tokens",
+              "summary": "hard prompt [q, Dg] into text embeddings hT . final generation Y is given as follows:",
+              "key_points": [
+                "hard prompt [q, Dg] into text embeddings hT .",
+                "final generation Y is given as follows:",
+                "pθ,ϕ1,ϕ2,ϕ3,Φ(Y |q, G) = pθ,ϕ1,ϕ2,ϕ3,Φ(Y |q, ˆg)"
+              ],
+              "cites": [
+                "s_1353e78a09:5"
+              ],
+              "children": [
+                {
+                  "id": "n_1_1_0",
+                  "label": "final generation Y is given as",
+                  "summary": "final generation Y is given as follows:",
+                  "key_points": [
+                    "final generation Y is given as follows:"
+                  ],
+                  "cites": [
+                    "s_1353e78a09:5"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_1_1_1",
+                  "label": "pθ,ϕ1,ϕ2,ϕ3,Φ(Y |q, G) = pθ,ϕ1,ϕ2,ϕ3,Φ(Y |q",
+                  "summary": "pθ,ϕ1,ϕ2,ϕ3,Φ(Y |q, G) = pθ,ϕ1,ϕ2,ϕ3,Φ(Y |q, ˆg)",
+                  "key_points": [
+                    "pθ,ϕ1,ϕ2,ϕ3,Φ(Y |q, G) = pθ,ϕ1,ϕ2,ϕ3,Φ(Y |q, ˆg)"
+                  ],
+                  "cites": [
+                    "s_1353e78a09:5"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_1_1_2",
+                  "label": "pθ,ϕ1,ϕ2,ϕ3,Φ(yi|y<i, [hˆg; hT ])",
+                  "summary": "pθ,ϕ1,ϕ2,ϕ3,Φ(yi|y<i, [hˆg; hT ]),",
+                  "key_points": [
+                    "pθ,ϕ1,ϕ2,ϕ3,Φ(yi|y<i, [hˆg; hT ]),"
+                  ],
+                  "cites": [
+                    "s_1353e78a09:5"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_1_1_3",
+                  "label": "where [·; ·] denotes the concatenation",
+                  "summary": "where [·; ·] denotes the concatenation of token em-",
+                  "key_points": [
+                    "where [·; ·] denotes the concatenation of token em-"
+                  ],
+                  "cites": [
+                    "s_1353e78a09:5"
+                  ],
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n_2",
+          "label": "25_34_DRAGIN_Dynamic_Retrieval_Augmented_Gen...",
+          "summary": "Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 12991–13013 August 11-16, 2024 ©2024 Association for Computational Linguistics",
+          "key_points": [
+            "Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 12991–13013",
+            "August 11-16, 2024 ©2024 Association for Computational Linguistics",
+            "DRAGIN: Dynamic Retrieval Augmented Generation based on the",
+            "Information Needs of Large Language Models"
+          ],
+          "cites": [
+            "s_14d2539e97:0"
+          ],
+          "children": [
+            {
+              "id": "n_2_0",
+              "label": "25_34_DRAGIN_Dynamic_Retrieval_Augmented_Gener...",
+              "summary": "Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 12991–13013 August 11-16, 2024 ©2024 Association for Computational Linguistics",
+              "key_points": [
+                "Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 12991–13013",
+                "August 11-16, 2024 ©2024 Association for Computational Linguistics",
+                "DRAGIN: Dynamic Retrieval Augmented Generation based on the"
+              ],
+              "cites": [
+                "s_14d2539e97:0"
+              ],
+              "children": [
+                {
+                  "id": "n_2_0_0",
+                  "label": "August 11-16, 2024 ©2024 Association for",
+                  "summary": "August 11-16, 2024 ©2024 Association for Computational Linguistics",
+                  "key_points": [
+                    "August 11-16, 2024 ©2024 Association for Computational Linguistics"
+                  ],
+                  "cites": [
+                    "s_14d2539e97:0"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_2_0_1",
+                  "label": "DRAGIN: Dynamic Retrieval Augmented...",
+                  "summary": "DRAGIN: Dynamic Retrieval Augmented Generation based on the",
+                  "key_points": [
+                    "DRAGIN: Dynamic Retrieval Augmented Generation based on the"
+                  ],
+                  "cites": [
+                    "s_14d2539e97:0"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_2_0_2",
+                  "label": "Information Needs of Large Language Models",
+                  "summary": "Information Needs of Large Language Models",
+                  "key_points": [
+                    "Information Needs of Large Language Models"
+                  ],
+                  "cites": [
+                    "s_14d2539e97:0"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_2_0_3",
+                  "label": "Weihang Su*1, Yichen Tang†1, Qingyao Ai‡1",
+                  "summary": "Weihang Su*1, Yichen Tang†1, Qingyao Ai‡1, Zhijing Wu2, Yiqun Liu1",
+                  "key_points": [
+                    "Weihang Su*1, Yichen Tang†1, Qingyao Ai‡1, Zhijing Wu2, Yiqun Liu1"
+                  ],
+                  "cites": [
+                    "s_14d2539e97:0"
+                  ],
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "n_2_1",
+              "label": "Num",
+              "summary": "Table 2: The overall experimental results of DRAGIN and other baselines on four benchmarks. to direct question answering, confirming the effec-",
+              "key_points": [
+                "Table 2: The overall experimental results of DRAGIN and other baselines on four benchmarks.",
+                "to direct question answering, confirming the effec-",
+                "(2) Despite the overall positive"
+              ],
+              "cites": [
+                "s_14d2539e97:7"
+              ],
+              "children": [
+                {
+                  "id": "n_2_1_0",
+                  "label": "to direct question answering, confirming the",
+                  "summary": "to direct question answering, confirming the effec-",
+                  "key_points": [
+                    "to direct question answering, confirming the effec-"
+                  ],
+                  "cites": [
+                    "s_14d2539e97:7"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_2_1_1",
+                  "label": "(2) Despite the overall positive",
+                  "summary": "(2) Despite the overall positive",
+                  "key_points": [
+                    "(2) Despite the overall positive"
+                  ],
+                  "cites": [
+                    "s_14d2539e97:7"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_2_1_2",
+                  "label": "impact of retrieval augmentation, we observe",
+                  "summary": "impact of retrieval augmentation, we observe that",
+                  "key_points": [
+                    "impact of retrieval augmentation, we observe that"
+                  ],
+                  "cites": [
+                    "s_14d2539e97:7"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_2_1_3",
+                  "label": "fixed rules-based retrieval methods, e.g",
+                  "summary": "fixed rules-based retrieval methods, e.g.",
+                  "key_points": [
+                    "fixed rules-based retrieval methods, e.g."
+                  ],
+                  "cites": [
+                    "s_14d2539e97:7"
+                  ],
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "n_2_2",
+              "label": "NUM for FS-RAG also indicates the average num-",
+              "summary": "ber of sentences produced by the LLM in response ber of sentences produced by the LLM in response",
+              "key_points": [
+                "ber of sentences produced by the LLM in response",
+                "ber of sentences produced by the LLM in response",
+                "to queries on this dataset."
+              ],
+              "cites": [
+                "s_14d2539e97:8",
+                "s_14d2539e97:9"
+              ],
+              "children": [
+                {
+                  "id": "n_2_2_0",
+                  "label": "ber of sentences produced by the",
+                  "summary": "ber of sentences produced by the LLM in response",
+                  "key_points": [
+                    "ber of sentences produced by the LLM in response"
+                  ],
+                  "cites": [
+                    "s_14d2539e97:9"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_2_2_1",
+                  "label": "to queries on this dataset",
+                  "summary": "to queries on this dataset.",
+                  "key_points": [
+                    "to queries on this dataset."
+                  ],
+                  "cites": [
+                    "s_14d2539e97:9"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_2_2_2",
+                  "label": "frameworks, FLARE stood out for its",
+                  "summary": "frameworks, FLARE stood out for its efficiency, re-",
+                  "key_points": [
+                    "frameworks, FLARE stood out for its efficiency, re-"
+                  ],
+                  "cites": [
+                    "s_14d2539e97:9"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_2_2_3",
+                  "label": "quiring the fewest retrieval calls across",
+                  "summary": "quiring the fewest retrieval calls across all datasets.",
+                  "key_points": [
+                    "quiring the fewest retrieval calls across all datasets."
+                  ],
+                  "cites": [
+                    "s_14d2539e97:9"
+                  ],
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "n_2_3",
+              "label": "Examplars",
+              "summary": "P1: The Kansas City metropolitan area’s largest private employer is Cerner Corpora-",
+              "key_points": [
+                "P1: The Kansas City metropolitan area’s",
+                "largest private employer is Cerner Corpora-",
+                "P2: University of Kansas The University"
+              ],
+              "cites": [
+                "s_14d2539e97:17"
+              ],
+              "children": [
+                {
+                  "id": "n_2_3_0",
+                  "label": "largest private employer is Cerner Corpora-",
+                  "summary": "largest private employer is Cerner Corpora-",
+                  "key_points": [
+                    "largest private employer is Cerner Corpora-"
+                  ],
+                  "cites": [
+                    "s_14d2539e97:17"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_2_3_1",
+                  "label": "P2: University of Kansas The University",
+                  "summary": "P2: University of Kansas The University",
+                  "key_points": [
+                    "P2: University of Kansas The University"
+                  ],
+                  "cites": [
+                    "s_14d2539e97:17"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_2_3_2",
+                  "label": "of Kansas, also referred to as",
+                  "summary": "of Kansas, also referred to as KU, is a pub-",
+                  "key_points": [
+                    "of Kansas, also referred to as KU, is a pub-"
+                  ],
+                  "cites": [
+                    "s_14d2539e97:17"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_2_3_3",
+                  "label": "lic research university in the U.S",
+                  "summary": "lic research university in the U.S.",
+                  "key_points": [
+                    "lic research university in the U.S."
+                  ],
+                  "cites": [
+                    "s_14d2539e97:17"
+                  ],
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n_3",
+          "label": "19_26_Bench_Extending_Long_Context_Evaluatio...",
+          "summary": "Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 15262–15277 August 11-16, 2024 ©2024 Association for Computational Linguistics",
+          "key_points": [
+            "Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 15262–15277",
+            "August 11-16, 2024 ©2024 Association for Computational Linguistics",
+            "∞BENCH: Extending Long Context Evaluation",
+            "Xinrong Zhang, Yingfa Chen, Shengding Hu, Zihang Xu, Junhao Chen, Moo Khai Hao"
+          ],
+          "cites": [
+            "s_16539d300f:0"
+          ],
+          "children": [
+            {
+              "id": "n_3_0",
+              "label": "19_26_Bench_Extending_Long_Context_Evaluation_...",
+              "summary": "Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 15262–15277 August 11-16, 2024 ©2024 Association for Computational Linguistics",
+              "key_points": [
+                "Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 15262–15277",
+                "August 11-16, 2024 ©2024 Association for Computational Linguistics",
+                "∞BENCH: Extending Long Context Evaluation"
+              ],
+              "cites": [
+                "s_16539d300f:0"
+              ],
+              "children": [
+                {
+                  "id": "n_3_0_0",
+                  "label": "August 11-16, 2024 ©2024 Association for",
+                  "summary": "August 11-16, 2024 ©2024 Association for Computational Linguistics",
+                  "key_points": [
+                    "August 11-16, 2024 ©2024 Association for Computational Linguistics"
+                  ],
+                  "cites": [
+                    "s_16539d300f:0"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_3_0_1",
+                  "label": "∞BENCH: Extending Long Context Evaluation",
+                  "summary": "∞BENCH: Extending Long Context Evaluation",
+                  "key_points": [
+                    "∞BENCH: Extending Long Context Evaluation"
+                  ],
+                  "cites": [
+                    "s_16539d300f:0"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_3_0_2",
+                  "label": "Xinrong Zhang, Yingfa Chen, Shengding Hu",
+                  "summary": "Xinrong Zhang, Yingfa Chen, Shengding Hu, Zihang Xu, Junhao Chen, Moo Khai Hao",
+                  "key_points": [
+                    "Xinrong Zhang, Yingfa Chen, Shengding Hu, Zihang Xu, Junhao Chen, Moo Khai Hao"
+                  ],
+                  "cites": [
+                    "s_16539d300f:0"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_3_0_3",
+                  "label": "Xu Han∗, Zhen Leng Thai, Shuo",
+                  "summary": "Xu Han∗, Zhen Leng Thai, Shuo Wang, Zhiyuan Liu∗, Maosong Sun",
+                  "key_points": [
+                    "Xu Han∗, Zhen Leng Thai, Shuo Wang, Zhiyuan Liu∗, Maosong Sun"
+                  ],
+                  "cites": [
+                    "s_16539d300f:0"
+                  ],
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "n_3_1",
+              "label": "Ex.",
+              "summary": "The columns indicate whether the annotation was auto-generated or done by humans,",
+              "key_points": [
+                "The columns indicate whether",
+                "the annotation was auto-generated or done by humans,",
+                "the number of examples, and the average length (in-"
+              ],
+              "cites": [
+                "s_16539d300f:4"
+              ],
+              "children": [
+                {
+                  "id": "n_3_1_0",
+                  "label": "the annotation was auto-generated or done",
+                  "summary": "the annotation was auto-generated or done by humans,",
+                  "key_points": [
+                    "the annotation was auto-generated or done by humans,"
+                  ],
+                  "cites": [
+                    "s_16539d300f:4"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_3_1_1",
+                  "label": "the number of examples, and the",
+                  "summary": "the number of examples, and the average length (in-",
+                  "key_points": [
+                    "the number of examples, and the average length (in-"
+                  ],
+                  "cites": [
+                    "s_16539d300f:4"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_3_1_2",
+                  "label": "Next, we illustrate each task in",
+                  "summary": "Next, we illustrate each task in detail.",
+                  "key_points": [
+                    "Next, we illustrate each task in detail."
+                  ],
+                  "cites": [
+                    "s_16539d300f:4"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_3_1_3",
+                  "label": "can be grouped into two broad",
+                  "summary": "can be grouped into two broad categories.",
+                  "key_points": [
+                    "can be grouped into two broad categories."
+                  ],
+                  "cites": [
+                    "s_16539d300f:4"
+                  ],
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n_4",
+          "label": "30_40_Retrieval_Augmented_Generation_or_Long...",
+          "summary": "Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing: Industry Track, pages 881–893 November 12-16, 2024 ©2024 Association for Computational Linguistics",
+          "key_points": [
+            "Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing: Industry Track, pages 881–893",
+            "November 12-16, 2024 ©2024 Association for Computational Linguistics",
+            "Retrieval Augmented Generation or Long-Context LLMs?",
+            "A Comprehensive Study and Hybrid Approach"
+          ],
+          "cites": [
+            "s_171344aef3:0"
+          ],
+          "children": [
+            {
+              "id": "n_4_0",
+              "label": "30_40_Retrieval_Augmented_Generation_or_Long_C...",
+              "summary": "Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing: Industry Track, pages 881–893 November 12-16, 2024 ©2024 Association for Computational Linguistics",
+              "key_points": [
+                "Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing: Industry Track, pages 881–893",
+                "November 12-16, 2024 ©2024 Association for Computational Linguistics",
+                "Retrieval Augmented Generation or Long-Context LLMs?"
+              ],
+              "cites": [
+                "s_171344aef3:0"
+              ],
+              "children": [
+                {
+                  "id": "n_4_0_0",
+                  "label": "November 12-16, 2024 ©2024 Association for",
+                  "summary": "November 12-16, 2024 ©2024 Association for Computational Linguistics",
+                  "key_points": [
+                    "November 12-16, 2024 ©2024 Association for Computational Linguistics"
+                  ],
+                  "cites": [
+                    "s_171344aef3:0"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_4_0_1",
+                  "label": "Retrieval Augmented Generation or...",
+                  "summary": "Retrieval Augmented Generation or Long-Context LLMs?",
+                  "key_points": [
+                    "Retrieval Augmented Generation or Long-Context LLMs?"
+                  ],
+                  "cites": [
+                    "s_171344aef3:0"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_4_0_2",
+                  "label": "A Comprehensive Study and Hybrid Approach",
+                  "summary": "A Comprehensive Study and Hybrid Approach",
+                  "key_points": [
+                    "A Comprehensive Study and Hybrid Approach"
+                  ],
+                  "cites": [
+                    "s_171344aef3:0"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_4_0_3",
+                  "label": "1 {zhuowan,chgli,mingyang,bemike}@google.com",
+                  "summary": "1 {zhuowan,chgli,mingyang,bemike}@google.com",
+                  "key_points": [
+                    "1 {zhuowan,chgli,mingyang,bemike}@google.com"
+                  ],
+                  "cites": [
+                    "s_171344aef3:0"
+                  ],
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "n_4_1",
+              "label": "questions",
+              "summary": "Variant-1: “special token” Variant-2: “which is larger”",
+              "key_points": [
+                "Variant-1: “special token”",
+                "Variant-2: “which is larger”",
+                "Table 3: Synthetic dataset may unconsciously contain"
+              ],
+              "cites": [
+                "s_171344aef3:7"
+              ],
+              "children": [
+                {
+                  "id": "n_4_1_0",
+                  "label": "Variant-2: “which is larger”",
+                  "summary": "Variant-2: “which is larger”",
+                  "key_points": [
+                    "Variant-2: “which is larger”"
+                  ],
+                  "cites": [
+                    "s_171344aef3:7"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_4_1_1",
+                  "label": "Table 3: Synthetic dataset may unconsciously",
+                  "summary": "Table 3: Synthetic dataset may unconsciously contain",
+                  "key_points": [
+                    "Table 3: Synthetic dataset may unconsciously contain"
+                  ],
+                  "cites": [
+                    "s_171344aef3:7"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_4_1_2",
+                  "label": "artifacts that inﬂuence the comparison...",
+                  "summary": "artifacts that inﬂuence the comparison results.",
+                  "key_points": [
+                    "artifacts that inﬂuence the comparison results."
+                  ],
+                  "cites": [
+                    "s_171344aef3:7"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_4_1_3",
+                  "label": "3 summarizes the results, which demonstrates",
+                  "summary": "3 summarizes the results, which demonstrates",
+                  "key_points": [
+                    "3 summarizes the results, which demonstrates"
+                  ],
+                  "cites": [
+                    "s_171344aef3:7"
+                  ],
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n_5",
+          "label": "27_37_Reducing_hallucination_in_structured_o...",
+          "summary": "Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 6: Industry Track), pages 228–238",
+          "key_points": [
+            "Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 6:",
+            "Industry Track), pages 228–238",
+            "June 16-21, 2024 ©2024 Association for Computational Linguistics",
+            "Reducing hallucination in structured outputs via Retrieval-Augmented"
+          ],
+          "cites": [
+            "s_3250d25c4c:0"
+          ],
+          "children": [
+            {
+              "id": "n_5_0",
+              "label": "27_37_Reducing_hallucination_in_structured_out...",
+              "summary": "Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 6: Industry Track), pages 228–238",
+              "key_points": [
+                "Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 6:",
+                "Industry Track), pages 228–238",
+                "June 16-21, 2024 ©2024 Association for Computational Linguistics"
+              ],
+              "cites": [
+                "s_3250d25c4c:0"
+              ],
+              "children": [
+                {
+                  "id": "n_5_0_0",
+                  "label": "Industry Track), pages 228–238",
+                  "summary": "Industry Track), pages 228–238",
+                  "key_points": [
+                    "Industry Track), pages 228–238"
+                  ],
+                  "cites": [
+                    "s_3250d25c4c:0"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_5_0_1",
+                  "label": "June 16-21, 2024 ©2024 Association for",
+                  "summary": "June 16-21, 2024 ©2024 Association for Computational Linguistics",
+                  "key_points": [
+                    "June 16-21, 2024 ©2024 Association for Computational Linguistics"
+                  ],
+                  "cites": [
+                    "s_3250d25c4c:0"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_5_0_2",
+                  "label": "Reducing hallucination in structured...",
+                  "summary": "Reducing hallucination in structured outputs via Retrieval-Augmented",
+                  "key_points": [
+                    "Reducing hallucination in structured outputs via Retrieval-Augmented"
+                  ],
+                  "cites": [
+                    "s_3250d25c4c:0"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_5_0_3",
+                  "label": "patrice.bechard@servicenow.com",
+                  "summary": "patrice.bechard@servicenow.com",
+                  "key_points": [
+                    "patrice.bechard@servicenow.com"
+                  ],
+                  "cites": [
+                    "s_3250d25c4c:0"
+                  ],
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "n_5_1",
+              "label": "Tables",
+              "summary": "distance D = 1 −cossim(vq, vs), we define con- During initialization, we build an index of steps",
+              "key_points": [
+                "distance D = 1 −cossim(vq, vs), we define con-",
+                "During initialization, we build an index of steps",
+                "and tables using FAISS (Douze et al., 2024)."
+              ],
+              "cites": [
+                "s_3250d25c4c:3"
+              ],
+              "children": [
+                {
+                  "id": "n_5_1_0",
+                  "label": "During initialization, we build an index",
+                  "summary": "During initialization, we build an index of steps",
+                  "key_points": [
+                    "During initialization, we build an index of steps"
+                  ],
+                  "cites": [
+                    "s_3250d25c4c:3"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_5_1_1",
+                  "label": "and tables using FAISS (Douze et",
+                  "summary": "and tables using FAISS (Douze et al., 2024).",
+                  "key_points": [
+                    "and tables using FAISS (Douze et al., 2024)."
+                  ],
+                  "cites": [
+                    "s_3250d25c4c:3"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_5_1_2",
+                  "label": "a user submits a natural language",
+                  "summary": "a user submits a natural language query, we embed",
+                  "key_points": [
+                    "a user submits a natural language query, we embed"
+                  ],
+                  "cites": [
+                    "s_3250d25c4c:3"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_5_1_3",
+                  "label": "the incoming query using our retriever",
+                  "summary": "the incoming query using our retriever and use",
+                  "key_points": [
+                    "the incoming query using our retriever and use"
+                  ],
+                  "cites": [
+                    "s_3250d25c4c:3"
+                  ],
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "n_5_2",
+              "label": "unique",
+              "summary": "Training details for LLM and retriever All LLMs were fine-tuned using the same set of hy-",
+              "key_points": [
+                "Training details for LLM and retriever",
+                "All LLMs were fine-tuned using the same set of hy-",
+                "We use the AdamW optimizer with"
+              ],
+              "cites": [
+                "s_3250d25c4c:12"
+              ],
+              "children": [
+                {
+                  "id": "n_5_2_0",
+                  "label": "All LLMs were fine-tuned using the",
+                  "summary": "All LLMs were fine-tuned using the same set of hy-",
+                  "key_points": [
+                    "All LLMs were fine-tuned using the same set of hy-"
+                  ],
+                  "cites": [
+                    "s_3250d25c4c:12"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_5_2_1",
+                  "label": "We use the AdamW optimizer with",
+                  "summary": "We use the AdamW optimizer with",
+                  "key_points": [
+                    "We use the AdamW optimizer with"
+                  ],
+                  "cites": [
+                    "s_3250d25c4c:12"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_5_2_2",
+                  "label": "a learning rate of 5e −4",
+                  "summary": "a learning rate of 5e −4, β1 = 0.9, β2 = 0.999",
+                  "key_points": [
+                    "a learning rate of 5e −4, β1 = 0.9, β2 = 0.999"
+                  ],
+                  "cites": [
+                    "s_3250d25c4c:12"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_5_2_3",
+                  "label": "5,000 steps with a cosine learning",
+                  "summary": "5,000 steps with a cosine learning rate scheduler",
+                  "key_points": [
+                    "5,000 steps with a cosine learning rate scheduler"
+                  ],
+                  "cites": [
+                    "s_3250d25c4c:12"
+                  ],
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n_6",
+          "label": "12_17_LongLLMLingua_Accelerating_and_Enhanci...",
+          "summary": "Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 1658–1677 August 11-16, 2024 ©2024 Association for Computational Linguistics",
+          "key_points": [
+            "Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 1658–1677",
+            "August 11-16, 2024 ©2024 Association for Computational Linguistics",
+            "LongLLMLingua: Accelerating and Enhancing LLMs in Long Context",
+            "Scenarios via Prompt Compression"
+          ],
+          "cites": [
+            "s_3dccd61c4c:0"
+          ],
+          "children": [
+            {
+              "id": "n_6_0",
+              "label": "12_17_LongLLMLingua_Accelerating_and_Enhancing...",
+              "summary": "Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 1658–1677 August 11-16, 2024 ©2024 Association for Computational Linguistics",
+              "key_points": [
+                "Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 1658–1677",
+                "August 11-16, 2024 ©2024 Association for Computational Linguistics",
+                "LongLLMLingua: Accelerating and Enhancing LLMs in Long Context"
+              ],
+              "cites": [
+                "s_3dccd61c4c:0"
+              ],
+              "children": [
+                {
+                  "id": "n_6_0_0",
+                  "label": "August 11-16, 2024 ©2024 Association for",
+                  "summary": "August 11-16, 2024 ©2024 Association for Computational Linguistics",
+                  "key_points": [
+                    "August 11-16, 2024 ©2024 Association for Computational Linguistics"
+                  ],
+                  "cites": [
+                    "s_3dccd61c4c:0"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_6_0_1",
+                  "label": "LongLLMLingua: Accelerating and Enhancing...",
+                  "summary": "LongLLMLingua: Accelerating and Enhancing LLMs in Long Context",
+                  "key_points": [
+                    "LongLLMLingua: Accelerating and Enhancing LLMs in Long Context"
+                  ],
+                  "cites": [
+                    "s_3dccd61c4c:0"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_6_0_2",
+                  "label": "Scenarios via Prompt Compression",
+                  "summary": "Scenarios via Prompt Compression",
+                  "key_points": [
+                    "Scenarios via Prompt Compression"
+                  ],
+                  "cites": [
+                    "s_3dccd61c4c:0"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_6_0_3",
+                  "label": "Huiqiang Jiang, Qianhui Wu, Xufang Luo",
+                  "summary": "Huiqiang Jiang, Qianhui Wu, Xufang Luo,",
+                  "key_points": [
+                    "Huiqiang Jiang, Qianhui Wu, Xufang Luo,"
+                  ],
+                  "cites": [
+                    "s_3dccd61c4c:0"
+                  ],
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n_7",
+          "label": "29_39_Fact_Fetch_and_Reason_A_Unified_Evalua...",
+          "summary": "Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers), pages 4745–4759",
+          "key_points": [
+            "Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies",
+            "(Volume 1: Long Papers), pages 4745–4759",
+            "April 29 - May 4, 2025 ©2025 Association for Computational Linguistics",
+            "Fact, Fetch, and Reason: A Uniﬁed Evaluation of"
+          ],
+          "cites": [
+            "s_42a0cc5239:0"
+          ],
+          "children": [
+            {
+              "id": "n_7_0",
+              "label": "29_39_Fact_Fetch_and_Reason_A_Unified_Evaluati...",
+              "summary": "Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers), pages 4745–4759",
+              "key_points": [
+                "Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies",
+                "(Volume 1: Long Papers), pages 4745–4759",
+                "April 29 - May 4, 2025 ©2025 Association for Computational Linguistics"
+              ],
+              "cites": [
+                "s_42a0cc5239:0"
+              ],
+              "children": [
+                {
+                  "id": "n_7_0_0",
+                  "label": "(Volume 1: Long Papers), pages 4745–4759",
+                  "summary": "(Volume 1: Long Papers), pages 4745–4759",
+                  "key_points": [
+                    "(Volume 1: Long Papers), pages 4745–4759"
+                  ],
+                  "cites": [
+                    "s_42a0cc5239:0"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_7_0_1",
+                  "label": "April 29 - May 4, 2025",
+                  "summary": "April 29 - May 4, 2025 ©2025 Association for Computational Linguistics",
+                  "key_points": [
+                    "April 29 - May 4, 2025 ©2025 Association for Computational Linguistics"
+                  ],
+                  "cites": [
+                    "s_42a0cc5239:0"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_7_0_2",
+                  "label": "Fact, Fetch, and Reason: A Uniﬁed",
+                  "summary": "Fact, Fetch, and Reason: A Uniﬁed Evaluation of",
+                  "key_points": [
+                    "Fact, Fetch, and Reason: A Uniﬁed Evaluation of"
+                  ],
+                  "cites": [
+                    "s_42a0cc5239:0"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_7_0_3",
+                  "label": "Retrieval-Augmented Generation",
+                  "summary": "Retrieval-Augmented Generation",
+                  "key_points": [
+                    "Retrieval-Augmented Generation"
+                  ],
+                  "cites": [
+                    "s_42a0cc5239:0"
+                  ],
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n_8",
+          "label": "08_11_LightRAG_Simple_and_Fast_Retrieval_Aug...",
+          "summary": "Findings of the Association for Computational Linguistics: EMNLP 2025, pages 10746–10761 November 4-9, 2025 ©2025 Association for Computational Linguistics",
+          "key_points": [
+            "Findings of the Association for Computational Linguistics: EMNLP 2025, pages 10746–10761",
+            "November 4-9, 2025 ©2025 Association for Computational Linguistics",
+            "LightRAG: Simple and Fast Retrieval-Augmented Generation",
+            "Zirui Guo1, Lianghao Xia1, Yanhua Yu2, Tu Ao2, Chao Huang1*"
+          ],
+          "cites": [
+            "s_43c54e61f7:0"
+          ],
+          "children": [
+            {
+              "id": "n_8_0",
+              "label": "08_11_LightRAG_Simple_and_Fast_Retrieval_Augme...",
+              "summary": "Findings of the Association for Computational Linguistics: EMNLP 2025, pages 10746–10761 November 4-9, 2025 ©2025 Association for Computational Linguistics",
+              "key_points": [
+                "Findings of the Association for Computational Linguistics: EMNLP 2025, pages 10746–10761",
+                "November 4-9, 2025 ©2025 Association for Computational Linguistics",
+                "LightRAG: Simple and Fast Retrieval-Augmented Generation"
+              ],
+              "cites": [
+                "s_43c54e61f7:0"
+              ],
+              "children": [
+                {
+                  "id": "n_8_0_0",
+                  "label": "November 4-9, 2025 ©2025 Association for",
+                  "summary": "November 4-9, 2025 ©2025 Association for Computational Linguistics",
+                  "key_points": [
+                    "November 4-9, 2025 ©2025 Association for Computational Linguistics"
+                  ],
+                  "cites": [
+                    "s_43c54e61f7:0"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_8_0_1",
+                  "label": "LightRAG: Simple and Fast...",
+                  "summary": "LightRAG: Simple and Fast Retrieval-Augmented Generation",
+                  "key_points": [
+                    "LightRAG: Simple and Fast Retrieval-Augmented Generation"
+                  ],
+                  "cites": [
+                    "s_43c54e61f7:0"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_8_0_2",
+                  "label": "Zirui Guo1, Lianghao Xia1, Yanhua Yu2",
+                  "summary": "Zirui Guo1, Lianghao Xia1, Yanhua Yu2, Tu Ao2, Chao Huang1*",
+                  "key_points": [
+                    "Zirui Guo1, Lianghao Xia1, Yanhua Yu2, Tu Ao2, Chao Huang1*"
+                  ],
+                  "cites": [
+                    "s_43c54e61f7:0"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_8_0_3",
+                  "label": "Beijing University of Posts and...",
+                  "summary": "Beijing University of Posts and Telecommunications2",
+                  "key_points": [
+                    "Beijing University of Posts and Telecommunications2"
+                  ],
+                  "cites": [
+                    "s_43c54e61f7:0"
+                  ],
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "n_8_1",
+              "label": "Tokens",
+              "summary": "In this section, we elaborate the methodologies and experimental settings of the LightRAG framework.",
+              "key_points": [
+                "In this section, we elaborate the methodologies and",
+                "experimental settings of the LightRAG framework.",
+                "It describes the specific steps for extracting enti-"
+              ],
+              "cites": [
+                "s_43c54e61f7:10"
+              ],
+              "children": [
+                {
+                  "id": "n_8_1_0",
+                  "label": "experimental settings of the LightRAG...",
+                  "summary": "experimental settings of the LightRAG framework.",
+                  "key_points": [
+                    "experimental settings of the LightRAG framework."
+                  ],
+                  "cites": [
+                    "s_43c54e61f7:10"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_8_1_1",
+                  "label": "It describes the specific steps for",
+                  "summary": "It describes the specific steps for extracting enti-",
+                  "key_points": [
+                    "It describes the specific steps for extracting enti-"
+                  ],
+                  "cites": [
+                    "s_43c54e61f7:10"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_8_1_2",
+                  "label": "ties and relationships from documents...",
+                  "summary": "ties and relationships from documents, detailing",
+                  "key_points": [
+                    "ties and relationships from documents, detailing"
+                  ],
+                  "cites": [
+                    "s_43c54e61f7:10"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_8_1_3",
+                  "label": "how large language models (LLMs) are",
+                  "summary": "how large language models (LLMs) are utilized for",
+                  "key_points": [
+                    "how large language models (LLMs) are utilized for"
+                  ],
+                  "cites": [
+                    "s_43c54e61f7:10"
+                  ],
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n_9",
+          "label": "32_42_How_to_Train_Long_Context_Language_Mod...",
+          "summary": "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 7376–7399 July 27 - August 1, 2025 ©2025 Association for Computational Linguistics",
+          "key_points": [
+            "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 7376–7399",
+            "July 27 - August 1, 2025 ©2025 Association for Computational Linguistics",
+            "How to Train Long-Context Language Models (Effectively)",
+            "Princeton Language and Intelligence, Princeton University"
+          ],
+          "cites": [
+            "s_57942e5a7f:0"
+          ],
+          "children": [
+            {
+              "id": "n_9_0",
+              "label": "32_42_How_to_Train_Long_Context_Language_Model...",
+              "summary": "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 7376–7399 July 27 - August 1, 2025 ©2025 Association for Computational Linguistics",
+              "key_points": [
+                "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 7376–7399",
+                "July 27 - August 1, 2025 ©2025 Association for Computational Linguistics",
+                "How to Train Long-Context Language Models (Effectively)"
+              ],
+              "cites": [
+                "s_57942e5a7f:0"
+              ],
+              "children": [
+                {
+                  "id": "n_9_0_0",
+                  "label": "July 27 - August 1, 2025",
+                  "summary": "July 27 - August 1, 2025 ©2025 Association for Computational Linguistics",
+                  "key_points": [
+                    "July 27 - August 1, 2025 ©2025 Association for Computational Linguistics"
+                  ],
+                  "cites": [
+                    "s_57942e5a7f:0"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_9_0_1",
+                  "label": "How to Train Long-Context Language Models",
+                  "summary": "How to Train Long-Context Language Models (Effectively)",
+                  "key_points": [
+                    "How to Train Long-Context Language Models (Effectively)"
+                  ],
+                  "cites": [
+                    "s_57942e5a7f:0"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_9_0_2",
+                  "label": "Princeton Language and Intelligence...",
+                  "summary": "Princeton Language and Intelligence, Princeton University",
+                  "key_points": [
+                    "Princeton Language and Intelligence, Princeton University"
+                  ],
+                  "cites": [
+                    "s_57942e5a7f:0"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_9_0_3",
+                  "label": "{tianyug,awettig,hyen,danqic}@cs.princeton.e...",
+                  "summary": "{tianyug,awettig,hyen,danqic}@cs.princeton.edu",
+                  "key_points": [
+                    "{tianyug,awettig,hyen,danqic}@cs.princeton.edu"
+                  ],
+                  "cites": [
+                    "s_57942e5a7f:0"
+                  ],
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "n_9_1",
+              "label": "Training Tokens (B)",
+              "summary": "and retaining the short-context capabilities. • Scaling the data and the length (§4): We scale",
+              "key_points": [
+                "and retaining the short-context capabilities.",
+                "• Scaling the data and the length (§4): We scale",
+                "up the training to 20B tokens at a 64K training"
+              ],
+              "cites": [
+                "s_57942e5a7f:1"
+              ],
+              "children": [
+                {
+                  "id": "n_9_1_0",
+                  "label": "• Scaling the data and the",
+                  "summary": "• Scaling the data and the length (§4): We scale",
+                  "key_points": [
+                    "• Scaling the data and the length (§4): We scale"
+                  ],
+                  "cites": [
+                    "s_57942e5a7f:1"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_9_1_1",
+                  "label": "up the training to 20B tokens",
+                  "summary": "up the training to 20B tokens at a 64K training",
+                  "key_points": [
+                    "up the training to 20B tokens at a 64K training"
+                  ],
+                  "cites": [
+                    "s_57942e5a7f:1"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_9_1_2",
+                  "label": "length and 20B tokens at a",
+                  "summary": "length and 20B tokens at a 512K training length.",
+                  "key_points": [
+                    "length and 20B tokens at a 512K training length."
+                  ],
+                  "cites": [
+                    "s_57942e5a7f:1"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_9_1_3",
+                  "label": "Surprisingly, training on contexts longer...",
+                  "summary": "Surprisingly, training on contexts longer than the",
+                  "key_points": [
+                    "Surprisingly, training on contexts longer than the"
+                  ],
+                  "cites": [
+                    "s_57942e5a7f:1"
+                  ],
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "n_9_2",
+              "label": "Tokens",
+              "summary": "Recall RAG Re-rank ICL QA Summ. Table 2: Impact of different long data sources, while keeping the 40% short data component",
+              "key_points": [
+                "Recall RAG Re-rank ICL QA Summ.",
+                "Table 2: Impact of different long data sources, while keeping the 40% short data component",
+                "Code repositories particularly helps recall, while books are more effective on re-"
+              ],
+              "cites": [
+                "s_57942e5a7f:3"
+              ],
+              "children": [
+                {
+                  "id": "n_9_2_0",
+                  "label": "Table 2: Impact of different long",
+                  "summary": "Table 2: Impact of different long data sources, while keeping the 40% short data component",
+                  "key_points": [
+                    "Table 2: Impact of different long data sources, while keeping the 40% short data component"
+                  ],
+                  "cites": [
+                    "s_57942e5a7f:3"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_9_2_1",
+                  "label": "Code repositories particularly helps...",
+                  "summary": "Code repositories particularly helps recall, while books are more effective on re-",
+                  "key_points": [
+                    "Code repositories particularly helps recall, while books are more effective on re-"
+                  ],
+                  "cites": [
+                    "s_57942e5a7f:3"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_9_2_2",
+                  "label": "ranking, ICL, and summarization",
+                  "summary": "ranking, ICL, and summarization.",
+                  "key_points": [
+                    "ranking, ICL, and summarization."
+                  ],
+                  "cites": [
+                    "s_57942e5a7f:3"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_9_2_3",
+                  "label": "Mixing the two achieves the overall",
+                  "summary": "Mixing the two achieves the overall best performance.",
+                  "key_points": [
+                    "Mixing the two achieves the overall best performance."
+                  ],
+                  "cites": [
+                    "s_57942e5a7f:3"
+                  ],
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n_10",
+          "label": "07_10_REPLUG_Retrieval_Augmented_Black_Box_L...",
+          "summary": "Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers), pages 8371–8384",
+          "key_points": [
+            "Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics:",
+            "Human Language Technologies (Volume 1: Long Papers), pages 8371–8384",
+            "June 16-21, 2024 ©2024 Association for Computational Linguistics",
+            "REPLUG: Retrieval-Augmented Black-Box Language Models"
+          ],
+          "cites": [
+            "s_5817cf1bfa:0"
+          ],
+          "children": [
+            {
+              "id": "n_10_0",
+              "label": "07_10_REPLUG_Retrieval_Augmented_Black_Box_Lan...",
+              "summary": "Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers), pages 8371–8384",
+              "key_points": [
+                "Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics:",
+                "Human Language Technologies (Volume 1: Long Papers), pages 8371–8384",
+                "June 16-21, 2024 ©2024 Association for Computational Linguistics"
+              ],
+              "cites": [
+                "s_5817cf1bfa:0"
+              ],
+              "children": [
+                {
+                  "id": "n_10_0_0",
+                  "label": "Human Language Technologies (Volume 1: Long",
+                  "summary": "Human Language Technologies (Volume 1: Long Papers), pages 8371–8384",
+                  "key_points": [
+                    "Human Language Technologies (Volume 1: Long Papers), pages 8371–8384"
+                  ],
+                  "cites": [
+                    "s_5817cf1bfa:0"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_10_0_1",
+                  "label": "June 16-21, 2024 ©2024 Association for",
+                  "summary": "June 16-21, 2024 ©2024 Association for Computational Linguistics",
+                  "key_points": [
+                    "June 16-21, 2024 ©2024 Association for Computational Linguistics"
+                  ],
+                  "cites": [
+                    "s_5817cf1bfa:0"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_10_0_2",
+                  "label": "REPLUG: Retrieval-Augmented Black-Box...",
+                  "summary": "REPLUG: Retrieval-Augmented Black-Box Language Models",
+                  "key_points": [
+                    "REPLUG: Retrieval-Augmented Black-Box Language Models"
+                  ],
+                  "cites": [
+                    "s_5817cf1bfa:0"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_10_0_3",
+                  "label": "1 University of Washington, Seattle, WA",
+                  "summary": "1 University of Washington, Seattle, WA,",
+                  "key_points": [
+                    "1 University of Washington, Seattle, WA,"
+                  ],
+                  "cites": [
+                    "s_5817cf1bfa:0"
+                  ],
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "n_10_1",
+              "label": "Parameters",
+              "summary": "Figure 3: REPLUG LSR training process (§4). The retriever is trained using the output of a frozen language",
+              "key_points": [
+                "Figure 3: REPLUG LSR training process (§4).",
+                "The retriever is trained using the output of a frozen language",
+                "model as supervision signals."
+              ],
+              "cites": [
+                "s_5817cf1bfa:6"
+              ],
+              "children": [
+                {
+                  "id": "n_10_1_0",
+                  "label": "The retriever is trained using the",
+                  "summary": "The retriever is trained using the output of a frozen language",
+                  "key_points": [
+                    "The retriever is trained using the output of a frozen language"
+                  ],
+                  "cites": [
+                    "s_5817cf1bfa:6"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_10_1_1",
+                  "label": "model as supervision signals",
+                  "summary": "model as supervision signals.",
+                  "key_points": [
+                    "model as supervision signals."
+                  ],
+                  "cites": [
+                    "s_5817cf1bfa:6"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_10_1_2",
+                  "label": "In this section, we describe the",
+                  "summary": "In this section, we describe the details of our train-",
+                  "key_points": [
+                    "In this section, we describe the details of our train-"
+                  ],
+                  "cites": [
+                    "s_5817cf1bfa:6"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_10_1_3",
+                  "label": "We first describe the model setting",
+                  "summary": "We first describe the model setting",
+                  "key_points": [
+                    "We first describe the model setting"
+                  ],
+                  "cites": [
+                    "s_5817cf1bfa:6"
+                  ],
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n_11",
+          "label": "16_21_RAGTruth_A_Hallucination_Corpus_for_De...",
+          "summary": "Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 10862–10878 August 11-16, 2024 ©2024 Association for Computational Linguistics",
+          "key_points": [
+            "Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 10862–10878",
+            "August 11-16, 2024 ©2024 Association for Computational Linguistics",
+            "RAGTruth: A Hallucination Corpus for Developing Trustworthy",
+            "Retrieval-Augmented Language Models"
+          ],
+          "cites": [
+            "s_5dbabe0b88:0"
+          ],
+          "children": [
+            {
+              "id": "n_11_0",
+              "label": "16_21_RAGTruth_A_Hallucination_Corpus_for_Deve...",
+              "summary": "Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 10862–10878 August 11-16, 2024 ©2024 Association for Computational Linguistics",
+              "key_points": [
+                "Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 10862–10878",
+                "August 11-16, 2024 ©2024 Association for Computational Linguistics",
+                "RAGTruth: A Hallucination Corpus for Developing Trustworthy"
+              ],
+              "cites": [
+                "s_5dbabe0b88:0"
+              ],
+              "children": [
+                {
+                  "id": "n_11_0_0",
+                  "label": "August 11-16, 2024 ©2024 Association for",
+                  "summary": "August 11-16, 2024 ©2024 Association for Computational Linguistics",
+                  "key_points": [
+                    "August 11-16, 2024 ©2024 Association for Computational Linguistics"
+                  ],
+                  "cites": [
+                    "s_5dbabe0b88:0"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_11_0_1",
+                  "label": "RAGTruth: A Hallucination Corpus for...",
+                  "summary": "RAGTruth: A Hallucination Corpus for Developing Trustworthy",
+                  "key_points": [
+                    "RAGTruth: A Hallucination Corpus for Developing Trustworthy"
+                  ],
+                  "cites": [
+                    "s_5dbabe0b88:0"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_11_0_2",
+                  "label": "Retrieval-Augmented Language Models",
+                  "summary": "Retrieval-Augmented Language Models",
+                  "key_points": [
+                    "Retrieval-Augmented Language Models"
+                  ],
+                  "cites": [
+                    "s_5dbabe0b88:0"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_11_0_3",
+                  "label": "Cheng Niu1, Yuanhao Wu1, Juno Zhu1",
+                  "summary": "Cheng Niu1, Yuanhao Wu1, Juno Zhu1, Siliang Xu1, Kashun Shum1,",
+                  "key_points": [
+                    "Cheng Niu1, Yuanhao Wu1, Juno Zhu1, Siliang Xu1, Kashun Shum1,"
+                  ],
+                  "cites": [
+                    "s_5dbabe0b88:0"
+                  ],
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "n_11_1",
+              "label": "Span",
+              "summary": "Summarization(Recent News) Table 2: The basic statistics of RAGTruth.",
+              "key_points": [
+                "Summarization(Recent News)",
+                "Table 2: The basic statistics of RAGTruth.",
+                "Here \"Resp.\" stands for \"Response\"."
+              ],
+              "cites": [
+                "s_5dbabe0b88:5",
+                "s_5dbabe0b88:6"
+              ],
+              "children": [
+                {
+                  "id": "n_11_1_0",
+                  "label": "Table 2: The basic statistics of",
+                  "summary": "Table 2: The basic statistics of RAGTruth.",
+                  "key_points": [
+                    "Table 2: The basic statistics of RAGTruth."
+                  ],
+                  "cites": [
+                    "s_5dbabe0b88:5"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_11_1_1",
+                  "label": "Here \"Resp.\" stands for \"Response\"",
+                  "summary": "Here \"Resp.\" stands for \"Response\".",
+                  "key_points": [
+                    "Here \"Resp.\" stands for \"Response\"."
+                  ],
+                  "cites": [
+                    "s_5dbabe0b88:5"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_11_1_2",
+                  "label": "Table 3: Hallucination counts and density",
+                  "summary": "Table 3: Hallucination counts and density of models.",
+                  "key_points": [
+                    "Table 3: Hallucination counts and density of models."
+                  ],
+                  "cites": [
+                    "s_5dbabe0b88:6"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "n_11_1_3",
+                  "label": "†: We used 4-bit quantized version",
+                  "summary": "†: We used 4-bit quantized version of Llama-2-70B-chat.",
+                  "key_points": [
+                    "†: We used 4-bit quantized version of Llama-2-70B-chat."
+                  ],
+                  "cites": [
+                    "s_5dbabe0b88:6"
+                  ],
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "links": [
+      {
+        "from": "n_0",
+        "to": "n_1",
+        "label": "Shared: association, augmented",
+        "cites": [
+          "s_02f0193b0a:0",
+          "s_1353e78a09:0"
+        ]
+      },
+      {
+        "from": "n_0",
+        "to": "n_2",
+        "label": "Shared: association, augmented",
+        "cites": [
+          "s_02f0193b0a:0",
+          "s_14d2539e97:0"
+        ]
+      },
+      {
+        "from": "n_0",
+        "to": "n_3",
+        "label": "Shared: association, computational",
+        "cites": [
+          "s_02f0193b0a:0",
+          "s_16539d300f:0"
+        ]
+      },
+      {
+        "from": "n_0",
+        "to": "n_4",
+        "label": "Shared: association, augmented",
+        "cites": [
+          "s_02f0193b0a:0",
+          "s_171344aef3:0"
+        ]
+      },
+      {
+        "from": "n_0",
+        "to": "n_5",
+        "label": "Shared: association, augmented",
+        "cites": [
+          "s_02f0193b0a:0",
+          "s_3250d25c4c:0"
+        ]
+      },
+      {
+        "from": "n_0",
+        "to": "n_6",
+        "label": "Shared: association, computational",
+        "cites": [
+          "s_02f0193b0a:0",
+          "s_3dccd61c4c:0"
+        ]
+      },
+      {
+        "from": "n_0",
+        "to": "n_7",
+        "label": "Shared: association, chapter",
+        "cites": [
+          "s_02f0193b0a:0",
+          "s_42a0cc5239:0"
+        ]
+      },
+      {
+        "from": "n_0",
+        "to": "n_8",
+        "label": "Shared: association, augmented",
+        "cites": [
+          "s_02f0193b0a:0",
+          "s_43c54e61f7:0"
+        ]
+      },
+      {
+        "from": "n_0",
+        "to": "n_9",
+        "label": "Shared: association, computational",
+        "cites": [
+          "s_02f0193b0a:0",
+          "s_57942e5a7f:0"
+        ]
+      },
+      {
+        "from": "n_0",
+        "to": "n_10",
+        "label": "Shared: association, augmented",
+        "cites": [
+          "s_02f0193b0a:0",
+          "s_5817cf1bfa:0"
+        ]
+      }
+    ]
+  },
+  "grounding": {
+    "dropped": [],
+    "mode": "extractive"
+  },
+  "has_audio": false,
+  "created": 1796190481.788621
+}
