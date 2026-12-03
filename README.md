@@ -48,6 +48,18 @@ Three patches are in `patches/`:
 The patches apply to SourceBook commit
 `c5f8b5b745d98cc425b4ac84b45907ad9d40525f`.
 
+A fourth change, **first-read (一次読み)**, is shipped as an overlay rather than a
+patch (`patches/first-read/`, see its README):
+
+- Each PDF source gets a **一次読み** button in the Passage Inspector.
+- It runs [paper-firstread](https://github.com/tenhkspark/wabi-tools) on that
+  source's PDF with the local long-context model and shows a one-page report
+  (claim / key numbers with page citations / limits / questions) next to the
+  source. Results are cached per source; `force` regenerates.
+- Measured: **7.8 s** for a 24-page public PDF, **0.0 s** from cache, 5 verified
+  quotes. The CLI path is configuration (`PAPER_FIRSTREAD` or
+  `plugins.entries.sourcebook.settings.firstread_cli`), never a hard-coded path.
+
 ## Reproduce
 
 You need a model endpoint with a context window large enough for the corpus and
