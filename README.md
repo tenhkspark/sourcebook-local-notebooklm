@@ -52,7 +52,7 @@ A fourth change, **first-read (一次読み)**, is shipped as an overlay rather 
 patch (`patches/first-read/`, see its README):
 
 - Each PDF source gets a **一次読み** button in the Passage Inspector.
-- It runs [paper-firstread](https://github.com/tenhkspark/wabi-tools) on that
+- It runs [paper-firstread](https://github.com/tenhkspark/konkyo) on that
   source's PDF with the local long-context model and shows a one-page report
   (claim / key numbers with page citations / limits / questions) next to the
   source. Results are cached per source; `force` regenerates.
