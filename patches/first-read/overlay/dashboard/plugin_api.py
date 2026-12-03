@@ -220,6 +220,16 @@ class NewSourceBody(BaseModel):
     kind: str = "text"
 
 
+class _FirstReadAsk(BaseModel):
+    question: str = Field(..., min_length=1)
+    force: bool = False
+
+
+class _FirstReadCompare(BaseModel):
+    question: str = Field(..., min_length=1)
+    source_ids: list[str] = Field(default_factory=list)
+
+
 class PatchSourceBody(BaseModel):
     enabled: Optional[bool] = None
     title: Optional[str] = None
@@ -337,6 +347,24 @@ async def source_first_read(nb: str, src: str, force: bool = Query(False)) -> di
     """
     try:
         return firstread.run(nb, src, force=bool(force))
+    except Exception as exc:
+        raise _http_err(exc)
+
+
+@router.post("/notebooks/{nb}/sources/{src}/ask")
+async def source_ask(nb: str, src: str, body: _FirstReadAsk) -> dict[str, Any]:
+    """その資料について質問する（回答は必ずページ付き。質問ごとにキャッシュ）。"""
+    try:
+        return firstread.ask(nb, src, body.question, force=body.force)
+    except Exception as exc:
+        raise _http_err(exc)
+
+
+@router.post("/notebooks/{nb}/compare")
+async def notebook_compare(nb: str, body: _FirstReadCompare) -> dict[str, Any]:
+    """2〜4本を同じ問いで並べる（行ごとにページ付き）。"""
+    try:
+        return firstread.compare(nb, body.source_ids, body.question)
     except Exception as exc:
         raise _http_err(exc)
 

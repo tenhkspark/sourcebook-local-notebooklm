@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { Icon } from '../sdk.js'
 import { api, copyText } from '../api.js'
 import { HermesSpinner } from './DitherSurface.jsx'
-import { MarkdownBody } from './MarkdownBody.jsx'
 
 function fmtTime(sec) {
   const s = Math.max(0, Number(sec) || 0)
@@ -33,6 +32,17 @@ export function SourceInspector({ nbId, target, onClose, onPromoteQuote, onSaveM
   const [firstRead, setFirstRead] = useState(null)
   const [frLoading, setFrLoading] = useState(false)
   const [frError, setFrError] = useState('')
+  const [frAskQ, setFrAskQ] = useState('')
+  const [frAsk, setFrAsk] = useState(null)
+  const [frAsking, setFrAsking] = useState(false)
+  const [frAskErr, setFrAskErr] = useState('')
+  const [frCmpOpen, setFrCmpOpen] = useState(false)
+  const [frCmpSrcs, setFrCmpSrcs] = useState([])
+  const [frCmpSel, setFrCmpSel] = useState(() => new Set())
+  const [frCmpQ, setFrCmpQ] = useState('')
+  const [frCmpRes, setFrCmpRes] = useState(null)
+  const [frCmping, setFrCmping] = useState(false)
+  const [frCmpErr, setFrCmpErr] = useState('')
   const [pdfPage, setPdfPage] = useState(1)
   const [pdfPreview, setPdfPreview] = useState(null)
   const [loadingPreview, setLoadingPreview] = useState(false)
@@ -148,6 +158,71 @@ export function SourceInspector({ nbId, target, onClose, onPromoteQuote, onSaveM
       setFrError(err.message || '一次読みを作れませんでした。')
     } finally {
       setFrLoading(false)
+    }
+  }
+
+  function jumpToPage(p) {
+    const n = Math.max(1, Number(p) || 1)
+    if (!srcMeta.has_pdf_preview) {
+      setFrError('この資料はPDFプレビューを持っていません。')
+      return
+    }
+    setPdfPage(n)
+  }
+
+  async function runAsk() {
+    if (!nbId || !sourceId || frAsking || !frAskQ.trim()) return
+    setFrAsking(true)
+    setFrAskErr('')
+    try {
+      const res = await api(`/notebooks/${encodeURIComponent(nbId)}/sources/${encodeURIComponent(sourceId)}/ask`, {
+        method: 'POST',
+        body: { question: frAskQ.trim() }
+      })
+      setFrAsk(res)
+    } catch (err) {
+      setFrAskErr(err.message || 'この資料に答えられませんでした。')
+    } finally {
+      setFrAsking(false)
+    }
+  }
+
+  async function toggleCompare() {
+    const open = !frCmpOpen
+    setFrCmpOpen(open)
+    if (!open || frCmpSrcs.length) return
+    try {
+      const list = await api(`/notebooks/${encodeURIComponent(nbId)}/sources`)
+      setFrCmpSrcs(Array.isArray(list) ? list : [])
+      setFrCmpSel(new Set([sourceId]))
+    } catch (err) {
+      setFrCmpErr(err.message || '資料一覧を取れませんでした。')
+    }
+  }
+
+  function toggleCmpSource(id) {
+    setFrCmpSel(prev => {
+      const next = new Set(prev)
+      if (next.has(id)) next.delete(id)
+      else if (next.size < 4) next.add(id)
+      return next
+    })
+  }
+
+  async function runCompare() {
+    if (frCmping || frCmpSel.size < 2 || !frCmpQ.trim()) return
+    setFrCmping(true)
+    setFrCmpErr('')
+    try {
+      const res = await api(`/notebooks/${encodeURIComponent(nbId)}/compare`, {
+        method: 'POST',
+        body: { question: frCmpQ.trim(), source_ids: Array.from(frCmpSel) }
+      })
+      setFrCmpRes(res)
+    } catch (err) {
+      setFrCmpErr(err.message || '比較できませんでした。')
+    } finally {
+      setFrCmping(false)
     }
   }
 
@@ -281,7 +356,7 @@ export function SourceInspector({ nbId, target, onClose, onPromoteQuote, onSaveM
         ) : null}
 
         {firstRead ? (
-          <div className="sb-ledger-row" style={{ flexDirection: 'column', gap: 6, borderColor: 'var(--sb-accent-border)' }}>
+          <div className="sb-ledger-row" style={{ flexDirection: 'column', gap: 8, borderColor: 'var(--sb-accent-border)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
               <strong style={{ fontSize: 12.5 }}>
                 一次読み{firstRead.cached ? '（前回の結果）' : ''}
@@ -290,13 +365,158 @@ export function SourceInspector({ nbId, target, onClose, onPromoteQuote, onSaveM
                 {firstRead.pages}p / 引用{firstRead.quotes} / {firstRead.seconds}s
               </span>
             </div>
-            <MarkdownBody text={firstRead.markdown || ''} citeIndexMap={new Map()} onOpenChunk={() => {}} />
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
-              <span style={{ fontSize: 11, color: 'var(--ui-text-tertiary)' }}>{firstRead.model}</span>
+
+            {firstRead.claim ? (
+              <div style={{ fontSize: 12.5 }}>
+                <b>主張</b>
+                <div style={{ marginTop: 2 }}>{firstRead.claim}</div>
+              </div>
+            ) : null}
+
+            {(firstRead.numbers || []).length ? (
+              <div style={{ fontSize: 12.5 }}>
+                <b>数字</b>
+                <ul style={{ paddingLeft: 16, margin: '4px 0' }}>
+                  {firstRead.numbers.map((n, i) => (
+                    <li key={i}>
+                      {n.text}{' '}
+                      {Number(n.page) ? (
+                        <button type="button" className="sb-btn sb-btn-ghost" style={{ padding: '0 6px', fontSize: 11 }}
+                                onClick={() => jumpToPage(n.page)} title="このページを開く">
+                          p.{Number(n.page)}
+                        </button>
+                      ) : null}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+
+            {(firstRead.limits || []).length ? (
+              <div style={{ fontSize: 12.5 }}>
+                <b>限界</b>
+                <ul style={{ paddingLeft: 16, margin: '4px 0' }}>
+                  {firstRead.limits.map((l, i) => <li key={i}>{l}</li>)}
+                </ul>
+              </div>
+            ) : null}
+
+            {(firstRead.questions || []).length ? (
+              <div style={{ fontSize: 12.5 }}>
+                <b>次に確かめること</b>
+                <ol style={{ paddingLeft: 18, margin: '4px 0' }}>
+                  {firstRead.questions.map((q2, i) => <li key={i}>{q2}</li>)}
+                </ol>
+              </div>
+            ) : null}
+
+            <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
               <button type="button" className="sb-btn sb-btn-ghost" disabled={frLoading} onClick={() => runFirstRead(true)}>
                 {frLoading ? 'Reading...' : '再生成'}
               </button>
+              <button type="button" className="sb-btn sb-btn-ghost" onClick={() => toggleCompare()}>
+                {frCmpOpen ? '比較を閉じる' : '他の資料と比べる'}
+              </button>
+              <span style={{ fontSize: 11, color: 'var(--ui-text-tertiary)' }}>{firstRead.model}</span>
             </div>
+
+            <div style={{ borderTop: '1px solid var(--ui-stroke-tertiary)', paddingTop: 8 }}>
+              <div style={{ display: 'flex', gap: 6 }}>
+                <input
+                  className="sb-input"
+                  value={frAskQ}
+                  onChange={e => setFrAskQ(e.target.value)}
+                  onKeyDown={e => { if (e.key === 'Enter') runAsk() }}
+                  placeholder="この資料に聞く（例: 主要な数字は？）"
+                />
+                <button type="button" className="sb-btn" disabled={frAsking || !frAskQ.trim()} onClick={() => runAsk()}>
+                  {frAsking ? '...' : '聞く'}
+                </button>
+              </div>
+              {frAskErr ? (
+                <div style={{ fontSize: 11.5, color: 'var(--ui-danger, #b4453a)', marginTop: 4 }}>{frAskErr}</div>
+              ) : null}
+              {frAsk ? (
+                <div style={{ marginTop: 6 }}>
+                  {(frAsk.answers || []).map((a, i) => (
+                    <div key={i} style={{ display: 'flex', gap: 6, marginBottom: 6, alignItems: 'flex-start' }}>
+                      <button type="button" className="sb-btn sb-btn-ghost" style={{ padding: '0 6px', fontSize: 11 }}
+                              onClick={() => jumpToPage(a.page)} title="このページを開く">
+                        p.{Number(a.page) || '?'}
+                      </button>
+                      <div style={{ fontSize: 12 }}>
+                        {a.text}
+                        {a.quote ? (
+                          <div style={{ fontSize: 11, color: 'var(--ui-text-tertiary)', marginTop: 2 }}>&quot;{a.quote}&quot;</div>
+                        ) : null}
+                      </div>
+                    </div>
+                  ))}
+                  {(frAsk.answers || []).length === 0 ? (
+                    <div style={{ fontSize: 11.5, color: 'var(--ui-text-tertiary)' }}>
+                      根拠付きの答えが見つかりませんでした（NOT FOUND）。
+                    </div>
+                  ) : null}
+                </div>
+              ) : null}
+            </div>
+
+            {frCmpOpen ? (
+              <div style={{ borderTop: '1px solid var(--ui-stroke-tertiary)', paddingTop: 8 }}>
+                <div style={{ fontSize: 11.5, color: 'var(--ui-text-tertiary)', marginBottom: 4 }}>
+                  2〜4本を選び、同じ問いを投げる（この資料は選択済み）
+                </div>
+                <div style={{ maxHeight: 150, overflow: 'auto' }}>
+                  {frCmpSrcs.filter(s => s.kind === 'pdf' && (s.origin || s.origin_path)).slice(0, 60).map(s => (
+                    <label key={s.id} style={{ display: 'flex', gap: 6, alignItems: 'center', fontSize: 11.5 }}>
+                      <input
+                        type="checkbox"
+                        checked={frCmpSel.has(s.id)}
+                        onChange={() => toggleCmpSource(s.id)}
+                        disabled={!frCmpSel.has(s.id) && frCmpSel.size >= 4}
+                      />
+                      <span title={s.title}>{String(s.title || s.id).slice(0, 70)}</span>
+                    </label>
+                  ))}
+                </div>
+                <div style={{ display: 'flex', gap: 6, marginTop: 6 }}>
+                  <input
+                    className="sb-input"
+                    value={frCmpQ}
+                    onChange={e => setFrCmpQ(e.target.value)}
+                    placeholder="全資料に同じ問い（例: ボトルネックは何か）"
+                  />
+                  <button type="button" className="sb-btn" disabled={frCmping || frCmpSel.size < 2 || !frCmpQ.trim()}
+                          onClick={() => runCompare()}>
+                    {frCmping ? '...' : '比較'}
+                  </button>
+                </div>
+                {frCmpErr ? (
+                  <div style={{ fontSize: 11.5, color: 'var(--ui-danger, #b4453a)', marginTop: 4 }}>{frCmpErr}</div>
+                ) : null}
+                {frCmpRes ? (
+                  <div style={{ marginTop: 6 }}>
+                    {(frCmpRes.rows || []).map((r, i) => (
+                      <div key={i} style={{ marginBottom: 6 }}>
+                        <div style={{ fontSize: 11.5, fontWeight: 600 }}>{String(r.paper || '').slice(0, 80)}</div>
+                        <div style={{ display: 'flex', gap: 6, alignItems: 'flex-start' }}>
+                          <button type="button" className="sb-btn sb-btn-ghost" style={{ padding: '0 6px', fontSize: 11 }}
+                                  onClick={() => jumpToPage(r.page)} title="このページを開く">
+                            p.{Number(r.page) || '?'}
+                          </button>
+                          <div style={{ fontSize: 12 }}>
+                            {r.answer}
+                            {r.quote ? (
+                              <div style={{ fontSize: 11, color: 'var(--ui-text-tertiary)', marginTop: 2 }}>&quot;{r.quote}&quot;</div>
+                            ) : null}
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
+            ) : null}
           </div>
         ) : null}
 

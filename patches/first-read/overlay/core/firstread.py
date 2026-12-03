@@ -10,6 +10,7 @@ The interpreter defaults to the running Python (`PAPER_FIRSTREAD_PY` to override
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import subprocess
@@ -22,6 +23,7 @@ from typing import Any, Optional
 from . import runtime, store
 
 CACHE = "firstread.json"
+ASK_CACHE = "firstread_ask.json"
 TIMEOUT = 900
 
 
@@ -74,21 +76,12 @@ def _build(bundle: dict[str, Any], markdown: str, seconds: float, src: str) -> d
     }
 
 
-def run(nb: str, src: str, *, force: bool = False, timeout: int = TIMEOUT) -> dict[str, Any]:
-    """Return the cached report, or compute it (force=True to recompute)."""
-    if not force:
-        hit = cached(nb, src)
-        if hit:
-            return {**hit, "cached": True}
-
-    pdf = store.get_source_pdf_path(nb, src)
-    if not pdf:
-        raise RuntimeError("この資料にはPDFがありません（テキスト取り込みのみ）")
-
+def _execute(pdfs: list[Path], extra: list[str], timeout: int) -> tuple[dict[str, Any], str, float]:
+    """paper-firstread を1回実行し、(report.json, 最初のreport.md, 秒) を返す。"""
     cmd = _cli()
     t0 = time.time()
     with tempfile.TemporaryDirectory(prefix="sb-firstread.") as tmp:
-        proc = subprocess.run(cmd + ["--out", tmp, str(pdf)],
+        proc = subprocess.run(cmd + ["--out", tmp] + extra + [str(p) for p in pdfs],
                               capture_output=True, text=True, timeout=timeout)
         if proc.returncode != 0:
             lines = (proc.stderr or proc.stdout).strip().splitlines()
@@ -100,8 +93,72 @@ def run(nb: str, src: str, *, force: bool = False, timeout: int = TIMEOUT) -> di
         bundle = json.loads(report.read_text(encoding="utf-8"))
         mds = sorted(Path(tmp).glob("*.report.md"))
         markdown = mds[0].read_text(encoding="utf-8") if mds else ""
+    return bundle, markdown, time.time() - t0
 
-    out = _build(bundle, markdown, time.time() - t0, src)
+
+def run(nb: str, src: str, *, force: bool = False, timeout: int = TIMEOUT) -> dict[str, Any]:
+    """Return the cached report, or compute it (force=True to recompute)."""
+    if not force:
+        hit = cached(nb, src)
+        if hit:
+            return {**hit, "cached": True}
+
+    pdf = store.get_source_pdf_path(nb, src)
+    if not pdf:
+        raise RuntimeError("この資料にはPDFがありません（テキスト取り込みのみ）")
+
+    bundle, markdown, seconds = _execute([Path(pdf)], [], timeout)
+    out = _build(bundle, markdown, seconds, src)
     (_source_dir(nb, src) / CACHE).write_text(
         json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     return {**out, "cached": False}
+
+
+def ask(nb: str, src: str, question: str, *, force: bool = False,
+        timeout: int = TIMEOUT) -> dict[str, Any]:
+    """1本について質問し、ページ付きの答え（照合済み）を返す。質問ごとにキャッシュ。"""
+    q = (question or "").strip()
+    if not q:
+        raise ValueError("質問が空です")
+    key = hashlib.sha1(q.encode("utf-8")).hexdigest()[:16]
+    cache_path = _source_dir(nb, src) / ASK_CACHE
+    if not force and cache_path.is_file():
+        try:
+            data = json.loads(cache_path.read_text(encoding="utf-8"))
+        except Exception:
+            data = None
+        if isinstance(data, dict) and data.get("key") == key:
+            return {**data, "cached": True}
+
+    pdf = store.get_source_pdf_path(nb, src)
+    if not pdf:
+        raise RuntimeError("この資料にはPDFがありません（テキスト取り込みのみ）")
+    bundle, _, seconds = _execute([Path(pdf)], ["--ask", q], timeout)
+    section = bundle.get("ask") or {}
+    out = {"question": q, "key": key,
+           "answers": section.get("answers") or [],
+           "seconds": round(seconds, 1),
+           "model": bundle.get("model") or ""}
+    cache_path.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    return {**out, "cached": False}
+
+
+def compare(nb: str, source_ids: list[str], question: str,
+            timeout: int = TIMEOUT) -> dict[str, Any]:
+    """2〜4本を同じ問いで並べ、行ごとにページ付きの答えを返す。"""
+    q = (question or "").strip()
+    if not q:
+        raise ValueError("質問が空です")
+    ids = [s for s in (source_ids or []) if s]
+    if not 2 <= len(ids) <= 4:
+        raise ValueError("比較は2〜4本の資料を選んでください")
+    pdfs: list[Path] = []
+    for sid in ids:
+        p = store.get_source_pdf_path(nb, sid)
+        if not p:
+            raise RuntimeError("PDFが無い資料が含まれています: %s" % sid)
+        pdfs.append(Path(p))
+    bundle, _, seconds = _execute(pdfs, ["--compare", q], timeout)
+    section = bundle.get("compare") or {}
+    return {"question": q, "source_ids": ids, "rows": section.get("rows") or [],
+            "seconds": round(seconds, 1), "model": bundle.get("model") or ""}

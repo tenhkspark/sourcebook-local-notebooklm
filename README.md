@@ -56,8 +56,15 @@ patch (`patches/first-read/`, see its README):
   source's PDF with the local long-context model and shows a one-page report
   (claim / key numbers with page citations / limits / questions) next to the
   source. Results are cached per source; `force` regenerates.
+- Every number carries a `p.N` button: clicking it jumps the PDF preview to
+  that page.
+- **ask**: ask that one paper a question; answers come back page-cited with the
+  original quote and are cached per question (`firstread_ask.json`).
+- **compare**: pick 2–4 PDFs and ask them the same question; one page-cited row
+  per paper.
 - Measured: **7.8 s** for a 24-page public PDF, **0.0 s** from cache, 5 verified
-  quotes. The CLI path is configuration (`PAPER_FIRSTREAD` or
+  quotes; ask **5.2 s** (5 page-cited answers on a 24-page paper); compare
+  **6.0 s** (2 papers). The CLI path is configuration (`PAPER_FIRSTREAD` or
   `plugins.entries.sourcebook.settings.firstread_cli`), never a hard-coded path.
 
 ## Reproduce

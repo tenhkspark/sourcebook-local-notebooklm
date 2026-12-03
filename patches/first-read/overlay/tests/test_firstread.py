@@ -36,14 +36,26 @@ def _stub_cli(tmp_path: Path) -> Path:
     stub = tmp_path / "stub_firstread.py"
     stub.write_text(
         "import json, sys, pathlib\n"
-        "out = pathlib.Path(sys.argv[sys.argv.index('--out') + 1])\n"
+        "argv = sys.argv[1:]\n"
+        "out = pathlib.Path(argv[argv.index('--out') + 1])\n"
         "out.mkdir(parents=True, exist_ok=True)\n"
         "pathlib.Path(%r).open('a').write('x')\n"
+        "ask = None\n"
+        "cmp_ = None\n"
+        "if '--ask' in argv:\n"
+        "    ask = {'question': argv[argv.index('--ask') + 1],\n"
+        "           'answers': [{'text': 'stub answer', 'page': 2, 'doc': 'd', 'quote': 'q'}]}\n"
+        "if '--compare' in argv:\n"
+        "    cmp_ = {'question': argv[argv.index('--compare') + 1],\n"
+        "            'rows': [{'paper': 'A', 'answer': 'a1', 'page': 1, 'quote': 'q1'},\n"
+        "                     {'paper': 'B', 'answer': 'a2', 'page': 2, 'quote': 'q2'}]}\n"
         "(out / 'report.json').write_text(json.dumps({\n"
         "  'documents': [{'title': 'Stub Paper', 'biblio': {'title': 'Stub Paper', 'year': '2026'},\n"
-        "                 'claim': 'stub claim', 'numbers': ['1'], 'limits': ['l'],\n"
-        "                 'questions': ['q1'], 'sources': ['s1', 's2'], 'pages': 3}],\n"
-        "  'model': 'stub-model', 'generated': '2026-01-01'}), encoding='utf-8')\n"
+        "                 'claim': 'stub claim', 'numbers': [{'text': 'n', 'page': 1}],\n"
+        "                 'limits': ['l'], 'questions': ['q1'], 'sources': [{'page': 1, 'quote': 'q'}],\n"
+        "                 'pages': 3}],\n"
+        "  'ask': ask, 'compare': cmp_, 'model': 'stub-model', 'generated': '2026-01-01'}),\n"
+        "  encoding='utf-8')\n"
         "(out / 'stub.report.md').write_text('# Stub\\n\\n## CLAIM\\nstub\\n', encoding='utf-8')\n"
         % str(counter), encoding="utf-8")
     return stub
@@ -64,7 +76,8 @@ def test_first_read_runs_caches_and_forces(isolated_data_dir: Path, tmp_path: Pa
     out = firstread.run(nb, sid)
     assert out["cached"] is False
     assert out["claim"] == "stub claim"
-    assert out["quotes"] == 2 and out["pages"] == 3
+    assert out["quotes"] == 1 and out["pages"] == 3
+    assert out["numbers"][0]["page"] == 1
     assert out["markdown"].startswith("# Stub")
     assert (isolated_data_dir / "notebooks" / nb / "sources" / sid / "firstread.json").is_file()
 
@@ -86,3 +99,40 @@ def test_first_read_without_pdf_raises(isolated_data_dir: Path,
     sid = store.add_source(nb, "text only", "hello", kind="text")["id"]
     with pytest.raises(RuntimeError):
         firstread.run(nb, sid)
+
+
+def test_ask_caches_per_question(isolated_data_dir: Path, tmp_path: Path,
+                                 monkeypatch: pytest.MonkeyPatch) -> None:
+    pkg = _load_sourcebook_pkg()
+    store, firstread = pkg.store, pkg.firstread
+    monkeypatch.setenv("PAPER_FIRSTREAD", str(_stub_cli(tmp_path)))
+    nb = store.create_notebook("Ask test")["id"]
+    sid = store.add_source(nb, "paper", "text", kind="pdf",
+                           raw_bytes=b"%PDF-1.4\n% stub\n", raw_ext="pdf")["id"]
+
+    a = firstread.ask(nb, sid, "主要な数字は？")
+    assert a["cached"] is False
+    assert len(a["answers"]) == 1 and a["answers"][0]["page"] == 2
+    calls = (tmp_path / "calls.txt").read_text()
+    again = firstread.ask(nb, sid, "主要な数字は？")
+    assert again["cached"] is True
+    assert (tmp_path / "calls.txt").read_text() == calls      # 同じ質問は再実行しない
+    firstread.ask(nb, sid, "別の質問")
+    assert (tmp_path / "calls.txt").read_text() == calls + "x"  # 別の質問は実行する
+
+
+def test_compare_two_sources(isolated_data_dir: Path, tmp_path: Path,
+                             monkeypatch: pytest.MonkeyPatch) -> None:
+    pkg = _load_sourcebook_pkg()
+    store, firstread = pkg.store, pkg.firstread
+    monkeypatch.setenv("PAPER_FIRSTREAD", str(_stub_cli(tmp_path)))
+    nb = store.create_notebook("Compare test")["id"]
+    make = lambda t: store.add_source(nb, t, "text", kind="pdf",
+                                      raw_bytes=b"%PDF-1.4\n% stub\n", raw_ext="pdf")["id"]
+    s1, s2 = make("a"), make("b")
+
+    res = firstread.compare(nb, [s1, s2], "同じ問い")
+    assert len(res["rows"]) == 2
+    assert [r["page"] for r in res["rows"]] == [1, 2]
+    with pytest.raises(ValueError):
+        firstread.compare(nb, [s1], "同じ問い")
