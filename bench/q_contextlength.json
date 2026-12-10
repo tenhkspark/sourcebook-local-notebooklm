@@ -1,0 +1,58 @@
+{
+  "id": "q_contextlength",
+  "question": "In the paper 'Context Length Alone Hurts LLM Performance Despite Perfect Retrieval', what performance degradation range is reported even with perfect retrieval? Answer in one sentence, quote the exact sentence, cite the source, and do not add headings.",
+  "expected": "13.9% to 85%",
+  "elapsed_s": 4.545,
+  "answer": "The paper reports a substantial performance degradation of 13.9%–85% even with perfect retrieval, stating: “Our systematic experiments across 5 open- and closed-source LLMs on math, question answering, and coding tasks reveal that, even when models can perfectly retrieve all relevant information, their performance still degrades substantially (13.9%–85%) as input length increases but remains well within the models’ claimed lengths.” [[c:s_7b79778295:0]]",
+  "citations": [
+    "s_7b79778295:0"
+  ],
+  "retrieval": {
+    "mode": "whole_context",
+    "sources_scanned": 40,
+    "sources_matched": 40,
+    "chunks_used": 916,
+    "exact_hits": 0,
+    "chars": 3349655,
+    "estimated_tokens": 1046767
+  },
+  "grounding": {
+    "score": 1.0,
+    "dropped": [],
+    "refusal": false,
+    "provider": "board",
+    "model": "DeepSeek V4.1 Flash 1017",
+    "usage": {
+      "input_tokens": 975952,
+      "output_tokens": 283,
+      "total_tokens": 976235,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0
+    },
+    "claims_supported": 1,
+    "claims_partial": 0,
+    "claims_unsupported": 0
+  },
+  "claims_unsupported": 0,
+  "claims": [
+    {
+      "text": "The paper reports a substantial performance degradation of 13.9%–85% even with perfect retrieval, stating: “Our systematic experiments across 5 open- and closed-source LLMs on math, question answering, and coding tasks reveal that, even when models can perfectly retrieve all relevant information, their performance still degrades substantially (13.9%–85%) as input length increases but remains well within the models’ claimed lengths.”",
+      "verdict": "supported",
+      "overlap": 1.0,
+      "numeric_mismatch": false,
+      "citations": [
+        "s_7b79778295:0"
+      ],
+      "chunk_id": "s_7b79778295:0",
+      "source_title": "34_44_Context_Length_Alone_Hurts_LLM_Performance_Despite_Perfect_R.pdf",
+      "quote": "Our system- atic experiments across 5 open- and closed- source LLMs on math, question answering, and coding tasks reveal that, even when models can perfectly retrieve all relevant information, their performance still degrades substantially (13.9%–85%) as input"
+    }
+  ],
+  "usage": {
+    "input_tokens": 975952,
+    "output_tokens": 283,
+    "total_tokens": 976235,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+  }
+}

@@ -1,0 +1,7 @@
+bench/pdfs/
+tmp/
+*.pyc
+__pycache__/
+.DS_Store
+*.bak
+*.bak2

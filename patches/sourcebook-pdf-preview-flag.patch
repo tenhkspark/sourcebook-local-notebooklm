@@ -1,0 +1,17 @@
+--- a/core/store.py
++++ b/core/store.py
+@@ -935,11 +935,8 @@
+     has_pdf = False
+     if meta.get("kind") == "pdf" or str(meta.get("origin") or "").lower().endswith(".pdf"):
+         if get_source_pdf_path(nb, src) is not None:
+-            try:
+-                import fitz  # noqa: F401
+-
+-                has_pdf = True
+-            except ImportError:
+-                has_pdf = False
++            # The preview endpoint renders in a subprocess-capable environment.
++            # Do not hide the PDF card just because this worker's import probe fails.
++            has_pdf = True
+     meta_out = {**meta, "has_pdf_preview": has_pdf}
+     return {"source": meta_out, "text": text, "chunks": chunks}

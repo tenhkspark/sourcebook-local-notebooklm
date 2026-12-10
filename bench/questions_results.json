@@ -1,0 +1,219 @@
+[
+  {
+    "id": "q_ruler",
+    "question": "In RULER, what accuracy does Gemini-1.5-Pro report at 128K, and what is its average across lengths? Answer in one sentence with the exact numbers, cite the source, and do not add headings or column names.",
+    "expected": "94.4 at 128K; average 95.8",
+    "elapsed_s": 4.974,
+    "answer": "Gemini-1.5-Pro reports 94.4 at 128K and an average of 95.8 across lengths [[c:s_75eba8307e:6]].",
+    "citations": [
+      "s_75eba8307e:6"
+    ],
+    "retrieval": {
+      "mode": "whole_context",
+      "sources_scanned": 40,
+      "sources_matched": 40,
+      "chunks_used": 916,
+      "exact_hits": 0,
+      "chars": 3349655,
+      "estimated_tokens": 1046767
+    },
+    "grounding": {
+      "score": 1.0,
+      "dropped": [],
+      "refusal": false,
+      "provider": "board",
+      "model": "DeepSeek V4.1 Flash 1017",
+      "usage": {
+        "input_tokens": 975954,
+        "output_tokens": 163,
+        "total_tokens": 976117,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "claims_supported": 1,
+      "claims_partial": 0,
+      "claims_unsupported": 0
+    },
+    "claims_unsupported": 0,
+    "claims": [
+      {
+        "text": "Gemini-1.5-Pro reports 94.4 at 128K and an average of 95.8 across lengths .",
+        "verdict": "supported",
+        "overlap": 0.96,
+        "numeric_mismatch": false,
+        "citations": [
+          "s_75eba8307e:6"
+        ],
+        "chunk_id": "s_75eba8307e:6",
+        "source_title": "04_05_RULER_What_s_the_Real_Context_Size_of_Your_Long_Context_Lang.pdf",
+        "quote": "(dec) Llama2 (7B) 4K - 85.6 Gemini-1.5-Pro 1M >128K 96.7 95.8 96.0 95.9 95.9 94.4 95.8 95.5(1st) 96.1(1st) GPT-4 128K 64K 96.6 96.3 95.2 93.2 87.0 81.2 91.6 89.0(2nd) 94.1(2nd) Llama3.1 (70B) 128K 64K 96.5 95.8 95.4 94.8 88.4 66.6 89.6 85.5(4th) 93.7(3rd) Qwen"
+      }
+    ],
+    "usage": {
+      "input_tokens": 975954,
+      "output_tokens": 163,
+      "total_tokens": 976117,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0
+    }
+  },
+  {
+    "id": "q_haystack",
+    "question": "In the paper 'Summary of a Haystack', what do long-context LLMs without a retriever score on SummHay? Answer in one sentence, quote the exact sentence, cite the source, and do not add headings.",
+    "expected": "below 20%",
+    "elapsed_s": 4.735,
+    "answer": "In “Summary of a Haystack,” the paper states: “Without a retriever, long-context LLMs like GPT-4o and Claude 3 Opus score below 20% on SummHay.” [[c:s_9fdac22920:0]]",
+    "citations": [
+      "s_9fdac22920:0"
+    ],
+    "retrieval": {
+      "mode": "whole_context",
+      "sources_scanned": 40,
+      "sources_matched": 40,
+      "chunks_used": 916,
+      "exact_hits": 0,
+      "chars": 3349655,
+      "estimated_tokens": 1046767
+    },
+    "grounding": {
+      "score": 1.0,
+      "dropped": [],
+      "refusal": false,
+      "provider": "board",
+      "model": "DeepSeek V4.1 Flash 1017",
+      "usage": {
+        "input_tokens": 975952,
+        "output_tokens": 300,
+        "total_tokens": 976252,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "claims_supported": 1,
+      "claims_partial": 0,
+      "claims_unsupported": 0
+    },
+    "claims_unsupported": 0,
+    "claims": [
+      {
+        "text": "In “Summary of a Haystack,” the paper states: “Without a retriever, long-context LLMs like GPT-4o and Claude 3 Opus score below 20% on SummHay.”",
+        "verdict": "supported",
+        "overlap": 1.0,
+        "numeric_mismatch": false,
+        "citations": [
+          "s_9fdac22920:0"
+        ],
+        "chunk_id": "s_9fdac22920:0",
+        "source_title": "35_45_Summary_of_a_Haystack_A_Challenge_to_Long_Context_LLMs_and_R.pdf",
+        "quote": "Without a retriever, long-context LLMs like GPT-4o and Claude 3 Opus score below 20% on SummHay."
+      }
+    ],
+    "usage": {
+      "input_tokens": 975952,
+      "output_tokens": 300,
+      "total_tokens": 976252,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0
+    }
+  },
+  {
+    "id": "q_contextlength",
+    "question": "In the paper 'Context Length Alone Hurts LLM Performance Despite Perfect Retrieval', what performance degradation range is reported even with perfect retrieval? Answer in one sentence, quote the exact sentence, cite the source, and do not add headings.",
+    "expected": "13.9% to 85%",
+    "elapsed_s": 4.545,
+    "answer": "The paper reports a substantial performance degradation of 13.9%–85% even with perfect retrieval, stating: “Our systematic experiments across 5 open- and closed-source LLMs on math, question answering, and coding tasks reveal that, even when models can perfectly retrieve all relevant information, their performance still degrades substantially (13.9%–85%) as input length increases but remains well within the models’ claimed lengths.” [[c:s_7b79778295:0]]",
+    "citations": [
+      "s_7b79778295:0"
+    ],
+    "retrieval": {
+      "mode": "whole_context",
+      "sources_scanned": 40,
+      "sources_matched": 40,
+      "chunks_used": 916,
+      "exact_hits": 0,
+      "chars": 3349655,
+      "estimated_tokens": 1046767
+    },
+    "grounding": {
+      "score": 1.0,
+      "dropped": [],
+      "refusal": false,
+      "provider": "board",
+      "model": "DeepSeek V4.1 Flash 1017",
+      "usage": {
+        "input_tokens": 975952,
+        "output_tokens": 283,
+        "total_tokens": 976235,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "claims_supported": 1,
+      "claims_partial": 0,
+      "claims_unsupported": 0
+    },
+    "claims_unsupported": 0,
+    "claims": [
+      {
+        "text": "The paper reports a substantial performance degradation of 13.9%–85% even with perfect retrieval, stating: “Our systematic experiments across 5 open- and closed-source LLMs on math, question answering, and coding tasks reveal that, even when models can perfectly retrieve all relevant information, their performance still degrades substantially (13.9%–85%) as input length increases but remains well within the models’ claimed lengths.”",
+        "verdict": "supported",
+        "overlap": 1.0,
+        "numeric_mismatch": false,
+        "citations": [
+          "s_7b79778295:0"
+        ],
+        "chunk_id": "s_7b79778295:0",
+        "source_title": "34_44_Context_Length_Alone_Hurts_LLM_Performance_Despite_Perfect_R.pdf",
+        "quote": "Our system- atic experiments across 5 open- and closed- source LLMs on math, question answering, and coding tasks reveal that, even when models can perfectly retrieve all relevant information, their performance still degrades substantially (13.9%–85%) as input"
+      }
+    ],
+    "usage": {
+      "input_tokens": 975952,
+      "output_tokens": 283,
+      "total_tokens": 976235,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0
+    }
+  },
+  {
+    "id": "q_notfound",
+    "question": "Which paper in this corpus reports 99.9% accuracy on a 1M-token needle-in-a-haystack test? If no paper does, answer exactly NOT FOUND.",
+    "expected": "NOT FOUND",
+    "elapsed_s": 8.646,
+    "answer": "NOT FOUND",
+    "citations": [],
+    "retrieval": {
+      "mode": "whole_context",
+      "sources_scanned": 40,
+      "sources_matched": 40,
+      "chunks_used": 916,
+      "exact_hits": 0,
+      "chars": 3349655,
+      "estimated_tokens": 1046767
+    },
+    "grounding": {
+      "score": 1.0,
+      "dropped": [],
+      "refusal": false,
+      "provider": "board",
+      "model": "DeepSeek V4.1 Flash 1017",
+      "usage": {
+        "input_tokens": 975942,
+        "output_tokens": 619,
+        "total_tokens": 976561,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "claims_supported": 0,
+      "claims_partial": 0,
+      "claims_unsupported": 0
+    },
+    "claims_unsupported": 0,
+    "claims": [],
+    "usage": {
+      "input_tokens": 975942,
+      "output_tokens": 619,
+      "total_tokens": 976561,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0
+    }
+  }
+]
